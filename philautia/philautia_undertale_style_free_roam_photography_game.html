@@ -1,0 +1,4129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PHILAUTIA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Caveat:wght@600;700&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #171513;
+      --paper: #f3ede2;
+      --cardboard-light: #d6c3a5;
+      --cardboard-mid: #b89e79;
+      --cardboard-dark: #8c7250;
+      --accent-gold: #e6b84c;
+      --accent-green: #58a66e;
+      --accent-orange: #d97a41;
+      --accent-blue: #4678b8;
+      --accent-purple: #7d5ba6;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #141312;
+      color: var(--ink);
+      font-family: 'Architects Daughter', cursive, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px;
+    }
+
+    /* ==================== OUTSIDE TOP BAR (CONTROLS & AUDIO) ==================== */
+    #topControls {
+      width: min(950.2px, 95vw);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      z-index: 900;
+      flex-shrink: 0;
+    }
+
+    .top-brand {
+      font-family: 'VT323', monospace;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+      color: #e6b84c;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      background: rgba(243, 237, 226, 0.95);
+      color: #161412;
+      border: 2px solid #161412;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: 'Architects Daughter', cursive;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 #000000;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease;
+    }
+
+    .hud-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    select.hud-pill {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 20px;
+      background-image: linear-gradient(45deg, transparent 50%, #161412 50%), linear-gradient(135deg, #161412 50%, transparent 50%);
+      background-position: calc(100% - 11px) 52%, calc(100% - 6px) 52%;
+      background-size: 4px 4px, 4px 4px;
+      background-repeat: no-repeat;
+      max-width: 210px;
+      text-overflow: ellipsis;
+    }
+
+    /* ==================== CENTERED GAMEPLAY FRAME (950.2 x 828.8 px) ==================== */
+    #gameFrame {
+      position: relative;
+      width: min(950.2px, 95vw, calc(82dvh * (950.2 / 828.8)));
+      aspect-ratio: 950.2 / 828.8;
+      background: #0d0c0b;
+      border: 4px solid #2c2824;
+      border-radius: 10px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85), 0 0 0 2px #000000;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    /* ==================== OUTSIDE BOTTOM INFORMATION BAR ==================== */
+    #infoBar {
+      width: min(950.2px, 95vw, calc(82dvh * (950.2 / 828.8)));
+      background: rgba(24, 22, 20, 0.96);
+      color: #f3ede2;
+      border: 2px solid #38332d;
+      border-radius: 8px;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .info-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .room-tag {
+      font-family: 'VT323', monospace;
+      font-size: 1.05rem;
+      letter-spacing: 1.4px;
+      color: #e6b84c;
+    }
+
+    #objMain {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #f3ede2;
+    }
+
+    .info-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      text-align: right;
+    }
+
+    .obj-sub {
+      font-size: 0.78rem;
+      color: #bfb6a8;
+    }
+
+    #spriteStatusBadge {
+      font-family: 'VT323', monospace;
+      font-size: 0.9rem;
+      color: #9e917c;
+    }
+
+    /* ==================== CARDBOARD TEXTURE BACKGROUNDS ==================== */
+    .cardboard-bg {
+      background-color: #c7b293;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(0,0,0,0.04) 0px,
+          rgba(0,0,0,0.04) 2px,
+          transparent 2px,
+          transparent 9px
+        ),
+        radial-gradient(circle at 18% 22%, rgba(0,0,0,0.16) 0%, transparent 45%),
+        radial-gradient(circle at 84% 74%, rgba(0,0,0,0.18) 0%, transparent 42%),
+        linear-gradient(135deg, #d8c7ab 0%, #bfa684 55%, #9f8562 100%);
+      transition: filter 1.2s ease, background 1.2s ease;
+    }
+
+    .ui-bw {
+      filter: grayscale(100%) contrast(1.14) brightness(0.94);
+    }
+    .ui-partial-1 {
+      filter: grayscale(72%) sepia(14%) hue-rotate(60deg) contrast(1.06);
+    }
+    .ui-partial-2 {
+      filter: grayscale(34%) contrast(1.04);
+    }
+    .ui-color {
+      filter: grayscale(0%) contrast(1.02);
+    }
+
+    /* Torn cardboard buttons */
+    .scrap-btn {
+      position: relative;
+      background: linear-gradient(160deg, #e5d6be 0%, #cbb493 100%);
+      color: #161412;
+      border: 3px solid #1b1917;
+      border-radius: 10px 14px 9px 13px;
+      padding: 15px 40px;
+      font-family: 'Architects Daughter', cursive;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      cursor: pointer;
+      box-shadow: 5px 6px 0px #161412, inset 0 0 18px rgba(0,0,0,0.12);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.2s ease;
+      text-transform: uppercase;
+    }
+
+    .scrap-btn::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 1.5px dashed rgba(22, 20, 18, 0.35);
+      border-radius: 7px;
+      pointer-events: none;
+    }
+
+    .scrap-btn:hover:not(:disabled) {
+      transform: translate(-2px, -3px) rotate(-0.8deg);
+      box-shadow: 8px 9px 0px #161412;
+      background: linear-gradient(160deg, #f2e6d3 0%, #d8c2a0 100%);
+    }
+
+    .scrap-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 3px 0px #161412;
+    }
+
+    .scrap-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      filter: grayscale(100%);
+    }
+
+    .scrap-btn-sm {
+      padding: 10px 22px;
+      font-size: 1.05rem;
+      border-width: 2.5px;
+      box-shadow: 3px 4px 0px #161412;
+    }
+
+    /* ==================== SCREEN CONTAINERS (INSIDE #gameFrame) ==================== */
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* ==================== MAIN MENU (BERANDA) ==================== */
+    #menuScreen {
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 24px 18px;
+      height: 100%;
+    }
+
+    #menuColorWash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 2.6s ease;
+      background:
+        radial-gradient(circle at 18% 25%, rgba(88,166,110,0.42), transparent 52%),
+        radial-gradient(circle at 82% 28%, rgba(217,122,65,0.36), transparent 52%),
+        radial-gradient(circle at 28% 82%, rgba(70,120,184,0.38), transparent 55%),
+        radial-gradient(circle at 76% 78%, rgba(125,91,166,0.42), transparent 55%);
+      z-index: 1;
+    }
+
+    .menu-header {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      min-height: 86px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+
+    .title-sketch {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(3.2rem, 6vw, 4.9rem);
+      font-weight: 700;
+      letter-spacing: 10px;
+      color: #161412;
+      text-shadow: 3px 3px 0 rgba(255,255,255,0.38), -1px -1px 0 rgba(0,0,0,0.12);
+      margin: 0;
+      line-height: 1;
+      text-align: center;
+    }
+
+    /* Level 9 Torn-Title Easter Egg */
+    #tornTitleArea {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .torn-slots-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .torn-slot {
+      width: 48px;
+      height: 58px;
+      border: 2.5px dashed #171513;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Caveat', cursive;
+      font-size: 2.3rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .torn-slot.filled {
+      border-style: solid;
+      background: #eee3cf;
+      box-shadow: 3px 3px 0 #171513;
+    }
+
+    .torn-pieces-tray {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .torn-letter {
+      width: 46px;
+      height: 54px;
+      background: #e5d5bc;
+      border: 2.5px solid #171513;
+      border-radius: 6px 9px 5px 8px;
+      font-family: 'Caveat', cursive;
+      font-size: 2.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 3px 4px 0 #171513;
+      transition: transform 0.12s;
+    }
+
+    .torn-letter.selected {
+      outline: 3px solid #4678b8;
+      transform: scale(1.1) rotate(0deg) !important;
+    }
+
+    .torn-hint {
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-align: center;
+      background: rgba(243,237,226,0.75);
+      padding: 4px 14px;
+      border-radius: 8px;
+    }
+
+    .menu-main-grid {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 20px;
+      padding: 6px 10px;
+    }
+
+    .menu-art-col {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .menu-mini-art {
+      width: 96px;
+      background: #f2eadc;
+      border: 2.5px solid #171513;
+      border-radius: 6px;
+      padding: 4px;
+      box-shadow: 4px 4px 0 rgba(22,20,18,0.85);
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+
+    .menu-mini-art:hover {
+      transform: scale(1.09) rotate(0deg) !important;
+      z-index: 10;
+    }
+
+    .menu-mini-art canvas {
+      width: 100%;
+      height: 64px;
+      display: block;
+      border-radius: 3px;
+    }
+
+    .menu-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 240px;
+      align-items: stretch;
+    }
+
+    .menu-footer {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding-top: 6px;
+      flex-shrink: 0;
+    }
+
+    #demoUnlockBtn {
+      background: rgba(243,237,226,0.72);
+      border: 1.5px dashed #171513;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-family: 'Architects Daughter', cursive;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0.8;
+    }
+
+    #demoUnlockBtn:hover {
+      opacity: 1;
+    }
+
+    /* ==================== LEVEL SELECT & ARTS GALLERY SCREENS ==================== */
+    #levelScreen, #artsScreen {
+      align-items: center;
+      padding: 24px 22px 28px;
+      gap: 16px;
+    }
+
+    .page-title {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(2.4rem, 4.8vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: 5px;
+      margin: 0;
+      text-align: center;
+    }
+
+    .level-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .level-card {
+      background: linear-gradient(155deg, #efe4d0 0%, #d4be9c 100%);
+      border: 2.5px solid #171513;
+      border-radius: 10px;
+      padding: 13px 15px;
+      text-align: left;
+      font-family: 'Architects Daughter', cursive;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 #171513;
+      transition: transform 0.15s ease;
+    }
+
+    .level-card:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      background: #f7efe0;
+    }
+
+    .level-card:disabled {
+      opacity: 0.62;
+      cursor: not-allowed;
+    }
+
+    .arts-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .art-card {
+      background: #f5ede0;
+      border: 2.5px solid #171513;
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: 4px 4px 0 #171513;
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+
+    .art-card:hover {
+      transform: translateY(-3px) rotate(-0.6deg);
+    }
+
+    .art-card canvas {
+      width: 100%;
+      height: 128px;
+      display: block;
+      border: 2px solid #171513;
+      border-radius: 5px;
+      margin-bottom: 8px;
+    }
+
+    /* ==================== FREE-ROAM PLAY SCREEN ==================== */
+    #playScreen {
+      position: absolute;
+      inset: 0;
+      background: #141312;
+      overflow: hidden;
+    }
+
+    #gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    /* ==================== UNDERTALE DIALOGUE BOX ==================== */
+    #dialogueBox {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      min-height: 134px;
+      background: #0d0d0d;
+      color: #ffffff;
+      border: 3.5px solid #ffffff;
+      border-radius: 6px;
+      padding: 14px 18px;
+      z-index: 950;
+      display: none;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 10px 32px rgba(0,0,0,0.85);
+      cursor: pointer;
+    }
+
+    #dialogueBox.active {
+      display: flex;
+    }
+
+    #portraitCanvas {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      border: 2px solid #ffffff;
+      background: #000000;
+      image-rendering: pixelated;
+    }
+
+    .dialogue-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 94px;
+      gap: 6px;
+    }
+
+    #dialogueSpeaker {
+      font-family: 'VT323', monospace;
+      font-size: 1.35rem;
+      letter-spacing: 1.5px;
+      color: #e6b84c;
+    }
+
+    #dialogueText {
+      font-family: 'VT323', monospace;
+      font-size: 1.48rem;
+      line-height: 1.22;
+      color: #ffffff;
+    }
+
+    #dialoguePrompt {
+      font-family: 'VT323', monospace;
+      font-size: 1.05rem;
+      color: #b8b8b8;
+      align-self: flex-end;
+    }
+
+    /* ==================== MOBILE TOUCH CONTROLS (OUTSIDE BOX ON TOUCH) ==================== */
+    #touchControls {
+      display: none;
+      width: min(950.2px, 95vw);
+      justify-content: space-between;
+      align-items: center;
+      padding: 2px 4px;
+    }
+
+    @media (pointer: coarse) {
+      #touchControls.visible {
+        display: flex;
+      }
+    }
+
+    .dpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 40px);
+      grid-template-rows: repeat(3, 40px);
+      gap: 3px;
+    }
+
+    .touch-btn {
+      background: rgba(243, 237, 226, 0.9);
+      border: 2px solid #171513;
+      border-radius: 8px;
+      font-family: 'VT323', monospace;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #171513;
+      box-shadow: 2px 2px 0 #000000;
+    }
+
+    .touch-action-btn {
+      padding: 10px 20px;
+      font-size: 1.15rem;
+      background: #e6b84c;
+    }
+
+    /* ==================== MODALS (VIEWFINDER, SCRAP, QUIZ, INSPECT, EPILOGUE) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 11, 10, 0.78);
+      z-index: 1050;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: linear-gradient(155deg, #efe4d0 0%, #d2bc98 100%);
+      color: #171513;
+      border: 4px solid #171513;
+      border-radius: 14px;
+      padding: 22px 26px;
+      width: min(820px, 96vw);
+      max-height: 92dvh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 8px 10px 0 #0d0c0b;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px dashed rgba(23, 21, 19, 0.45);
+      padding-bottom: 10px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: 'Caveat', cursive;
+      font-size: 2.1rem;
+      font-weight: 700;
+    }
+
+    #viewfinderCanvas {
+      width: 100%;
+      height: 310px;
+      border: 3px solid #171513;
+      border-radius: 10px;
+      background: #23201d;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .vf-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .vf-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.45);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 2px solid #171513;
+    }
+
+    .vf-status {
+      font-weight: 700;
+      font-size: 0.98rem;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .quiz-art-preview {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: rgba(255,255,255,0.45);
+      padding: 12px;
+      border-radius: 10px;
+      border: 2px solid #171513;
+    }
+
+    #quizArtCanvas {
+      border: 2.5px solid #171513;
+      border-radius: 6px;
+      background: #f4ecde;
+      flex-shrink: 0;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .quiz-opt-btn {
+      text-align: left;
+      background: #f8f2e7;
+      border: 2.5px solid #171513;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-family: 'Architects Daughter', cursive;
+      font-size: 1.04rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 #171513;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      background: #fff9ee;
+    }
+
+    .quiz-opt-btn.correct {
+      background: #bfe6c8;
+      border-color: #1c5c32;
+    }
+
+    .quiz-opt-btn.wrong {
+      background: #f2c0b8;
+      border-color: #8a271c;
+    }
+
+    #quizFeedback {
+      font-size: 1.02rem;
+      min-height: 26px;
+      font-weight: 700;
+    }
+
+    /* Scrap Repair Mini-Game */
+    #scrapBoard {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      max-width: 440px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .scrap-slot {
+      aspect-ratio: 4 / 3;
+      border: 3px dashed #171513;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #6b5d4d;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .scrap-slot.filled {
+      border-style: solid;
+      background: #efe4d0;
+    }
+
+    #scrapTray {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .scrap-piece-btn {
+      padding: 4px;
+      background: #f4ecde;
+      border: 2.5px solid #171513;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 #171513;
+    }
+
+    .scrap-piece-btn.selected {
+      outline: 3px solid #4678b8;
+      transform: scale(1.06);
+    }
+
+    #flashOverlay {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2000;
+      transition: opacity 0.25s ease;
+    }
+
+    @media (max-width: 720px) {
+      .menu-main-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .menu-art-col {
+        order: 2;
+      }
+      .menu-btn-stack {
+        order: 1;
+        margin: 0 auto;
+      }
+      .info-right {
+        align-items: flex-start;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Flash Effect for Snapping Photos -->
+  <div id="flashOverlay"></div>
+
+  <!-- ==================== OUTSIDE TOP HEADER (AUDIO & MENU NAV) ==================== -->
+  <header id="topControls">
+    <div class="top-brand">
+      <span>PHILAUTIA</span>
+      <span id="spriteStatusBadge">Sprites: 0/7</span>
+    </div>
+    <div class="top-btn-group">
+      <select id="trackSelector" class="hud-pill" title="Switch / Preview Soundtrack">
+        <option value="temporary">♪ Temporary</option>
+        <option value="steps">♪ little steps — @Azali</option>
+        <option value="sitting">♪ your only worry about sitting down, is getting back up</option>
+        <option value="angelsoda">♪ angelsoda — @keysmakesmusic</option>
+        <option value="philautia">♪ philautia — @MONGOPSY</option>
+      </select>
+      <button id="muteBtn" class="hud-pill" title="Toggle Background Music">🔊 BGM: ON</button>
+      <button id="sfxBtn" class="hud-pill" title="Toggle Retro SFX">🔔 SFX: ON</button>
+      <button id="backToMenuBtn" class="hud-pill" style="display:none;">↩ Menu (Esc)</button>
+    </div>
+  </header>
+
+  <!-- ==================== CENTERED GAMEPLAY BOX (950.2 x 828.8 px) ==================== -->
+  <main id="gameFrame">
+    <!-- ==================== SCREEN 1: MAIN MENU (BERANDA) ==================== -->
+    <section id="menuScreen" class="screen cardboard-bg ui-bw active">
+      <div id="menuColorWash"></div>
+
+      <header class="menu-header">
+        <h1 id="mainTitleText" class="title-sketch">PHILAUTIA</h1>
+
+        <!-- Level 9 Easter Egg: Torn Title Reassembly -->
+        <div id="tornTitleArea">
+          <div class="torn-slots-row" id="tornSlotsRow"></div>
+          <div class="torn-pieces-tray" id="tornPiecesTray"></div>
+          <div class="torn-hint" id="tornHint">The title is torn apart... Click a torn letter, then click its matching slot.</div>
+        </div>
+      </header>
+
+      <div class="menu-main-grid">
+        <div class="menu-art-col" id="menuArtLeft"></div>
+
+        <div class="menu-btn-stack">
+          <button id="btnPlay" class="scrap-btn">Play</button>
+          <button id="btnLevel" class="scrap-btn" disabled title="Complete the game to unlock Level Select">Level 🔒</button>
+          <button id="btnArts" class="scrap-btn">Arts</button>
+        </div>
+
+        <div class="menu-art-col" id="menuArtRight"></div>
+      </div>
+
+      <footer class="menu-footer">
+        <button id="demoUnlockBtn">[Demo: Unlock All]</button>
+      </footer>
+    </section>
+
+    <!-- ==================== SCREEN 2: LEVEL SELECT ==================== -->
+    <section id="levelScreen" class="screen cardboard-bg ui-bw">
+      <h2 class="page-title">LEVELS</h2>
+      <div class="level-grid" id="levelGrid"></div>
+      <button class="scrap-btn scrap-btn-sm" id="levelBackBtn">← Back</button>
+    </section>
+
+    <!-- ==================== SCREEN 3: ARTS GALLERY ==================== -->
+    <section id="artsScreen" class="screen cardboard-bg ui-bw">
+      <h2 class="page-title">JULIUS'S ARTS</h2>
+      <div class="arts-grid" id="artsGrid"></div>
+      <button class="scrap-btn scrap-btn-sm" id="artsBackBtn">← Back</button>
+    </section>
+
+    <!-- ==================== SCREEN 4: 2D PIXEL-ART FREE-ROAM PLAY ==================== -->
+    <section id="playScreen" class="screen">
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- Undertale-Style Dialogue Box -->
+      <div id="dialogueBox" role="button" tabindex="0">
+        <canvas id="portraitCanvas" width="96" height="96"></canvas>
+        <div class="dialogue-content">
+          <div>
+            <div id="dialogueSpeaker">JULIUS</div>
+            <div id="dialogueText"></div>
+          </div>
+          <div id="dialoguePrompt">[ E / Space / Click to continue ▼ ]</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== OUTSIDE BOTTOM INFORMATION BAR ==================== -->
+  <footer id="infoBar">
+    <div class="info-left">
+      <span class="room-tag" id="roomTag">MAIN MENU — THE CARDBOARD LENS</span>
+      <span id="objMain">Press Play to step onto the street with Julius Aron.</span>
+    </div>
+    <div class="info-right">
+      <span class="obj-sub" id="scrapHudBadge" style="color:#58a66e; font-weight:700;">Scavenged Scraps: 0 / 6</span>
+      <span class="obj-sub" id="objSub">Move: WASD / Arrows • Interact: E / Space / Enter • Menu: Esc</span>
+    </div>
+  </footer>
+
+  <!-- Mobile On-Screen Touch D-Pad (Outside Box on Touch Devices) -->
+  <div id="touchControls">
+    <div class="dpad-grid">
+      <div></div>
+      <button class="touch-btn" data-dir="up">▲</button>
+      <div></div>
+      <button class="touch-btn" data-dir="left">◀</button>
+      <div></div>
+      <button class="touch-btn" data-dir="right">▶</button>
+      <div></div>
+      <button class="touch-btn" data-dir="down">▼</button>
+      <div></div>
+    </div>
+    <button class="touch-btn touch-action-btn" id="touchInteractBtn">INTERACT (E)</button>
+  </div>
+
+  <!-- ==================== MODAL: CARDBOARD VIEWFINDER MINI-GAME ==================== -->
+  <div id="viewfinderModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="vfTitle">Cardboard Viewfinder</h3>
+        <span id="vfBadge" style="font-weight:700;">Level 1</span>
+      </div>
+      <p id="vfInstruction" style="margin:0; font-size:1.05rem;"></p>
+      <canvas id="viewfinderCanvas" width="760" height="340"></canvas>
+      <div class="vf-controls">
+        <div class="vf-slider-wrap" id="vfSliderWrap" style="display:none;">
+          <label id="vfSliderLabel" style="font-weight:700;">Adjust:</label>
+          <input type="range" id="vfSlider" min="0" max="100" value="20" />
+        </div>
+        <div class="vf-status" id="vfStatus">Align your cardboard viewfinder...</div>
+        <button id="vfSnapBtn" class="scrap-btn scrap-btn-sm">SNAP &amp; SKETCH</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SCRAP REPAIR MINI-GAME ==================== -->
+  <div id="scrapModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="scrapTitle">Piece the Scraps Together</h3>
+        <span id="scrapCount" style="font-weight:700;">0 / 4</span>
+      </div>
+      <p id="scrapInstruction" style="margin:0;">Select a torn cardboard piece below, then click its matching spot on the board to repair Julius's artwork.</p>
+      <div id="scrapBoard"></div>
+      <div id="scrapTray"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: QUIZ ENCOUNTER ==================== -->
+  <div id="quizModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="quizTitle">Photography Check</h3>
+        <span id="quizProgress" style="font-weight:700;">Question 1 / 2</span>
+      </div>
+      <div class="quiz-art-preview">
+        <canvas id="quizArtCanvas" width="240" height="160"></canvas>
+        <div style="flex:1; min-width:220px;">
+          <div id="quizArtTitle" style="font-weight:700; font-size:1.2rem; margin-bottom:6px;"></div>
+          <div id="quizArtNote" style="font-style:italic; font-size:0.96rem; color:#3d352d;"></div>
+        </div>
+      </div>
+      <div id="quizQuestion" style="font-size:1.2rem; font-weight:700;"></div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div id="quizFeedback"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ART INSPECTION ==================== -->
+  <div id="artInspectModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="inspectTitle">Artwork</h3>
+        <button class="scrap-btn scrap-btn-sm" id="inspectCloseBtn">Close</button>
+      </div>
+      <canvas id="inspectCanvas" width="760" height="340" style="width:100%; height:310px; border:3px solid #171513; border-radius:10px;"></canvas>
+      <div id="inspectTechnique" style="font-weight:700; font-size:1.15rem;"></div>
+      <p id="inspectNote" style="margin:0; font-size:1.05rem; line-height:1.5; background:rgba(255,255,255,0.45); padding:14px; border-radius:10px; border:2px dashed #171513;"></p>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: FUTURE GALLERY EPILOGUE ==================== -->
+  <div id="epilogueModal" class="modal-backdrop">
+    <div class="modal-card" style="background:#fbf5ea;">
+      <div class="modal-header">
+        <h3 class="modal-title">Years Later — The Gallery of Scraps</h3>
+        <span style="font-weight:700; color:#2f6e44;">PHILAUTIA</span>
+      </div>
+      <canvas id="epilogueCanvas" width="760" height="340"></canvas>
+      <p style="margin:0; font-size:1.08rem; line-height:1.55;">
+        An older <strong>Julius Aron</strong> stands in a bright, sunlit gallery, finally holding a real digital camera of his own.
+        Yet behind him in museum glass aren't glossy prints—they are his original, messy cardboard viewfinder and the scavenged street paintings he made with his own hands.
+        <br><br>
+        <em>"A camera only records light. My cardboard scraps recorded who I was—and that was always enough."</em>
+      </p>
+      <div style="display:flex; justify-content:flex-end; gap:14px;">
+        <button id="epilogueFinishBtn" class="scrap-btn scrap-btn-sm">Return to Restored Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. AUDIO ENGINE (5-TRACK audia/ ROUTING + FULL WEB AUDIO SFX SUITE)
+       ========================================================================= */
+    const TRACKS = {
+      temporary: {
+        title: 'Temporary',
+        paths: ['audia/Temporary.mp3', 'audia/Temporary.mp3'],
+        bpm: 86,
+        notes: [261.6, 329.6, 392.0, 493.9, 392.0, 329.6, 293.7, 349.2]
+      },
+      steps: {
+        title: 'little steps — @Azali',
+        paths: ['audia/little steps.mp3', 'audia/Little steps.mp3'],
+        bpm: 108,
+        notes: [329.6, 392.0, 493.9, 523.3, 493.9, 392.0, 349.2, 392.0]
+      },
+      sitting: {
+        title: 'your only worry about sitting down, is getting back up',
+        paths: [
+          'audia/your only worry about sitting down, is getting back up.mp3',
+          'audia/Your only worry about sitting down, is getting back up.mp3'
+        ],
+        bpm: 78,
+        notes: [246.9, 293.7, 369.9, 440.0, 369.9, 329.6, 293.7, 246.9]
+      },
+      angelsoda: {
+        title: 'angelsoda — @keysmakesmusic',
+        paths: ['audia/angelsoda.mp3', 'audia/Angelsoda.mp3'],
+        bpm: 72,
+        notes: [220.0, 261.6, 329.6, 392.0, 329.6, 293.7, 261.6, 246.9]
+      },
+      philautia: {
+        title: 'philautia — @MONGOPSY',
+        paths: ['audia/philautia.mp3', 'audia/Philautia.mp3'],
+        bpm: 80,
+        notes: [293.7, 349.2, 440.0, 523.3, 587.3, 523.3, 440.0, 392.0]
+      }
+    };
+
+    const AudioMgr = {
+      ctx: null,
+      bgmMuted: false,
+      sfxMuted: false,
+      currentKey: null,
+      audioEl: null,
+      fadeTimer: null,
+      synthTimer: null,
+      synthStep: 0,
+      lastSliderTick: 0,
+
+      ensureCtx() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+
+      stopAll() {
+        clearInterval(this.fadeTimer);
+        clearInterval(this.synthTimer);
+        if (this.audioEl) {
+          this.audioEl.pause();
+          this.audioEl = null;
+        }
+      },
+
+      playTrack(key, { fadeIn = false, loop = true, onEnded = null, forceRestart = false } = {}) {
+        const track = TRACKS[key];
+        if (!track) return;
+        if (!forceRestart && this.currentKey === key && (this.audioEl || this.synthTimer)) return;
+
+        this.stopAll();
+        this.currentKey = key;
+        const sel = document.getElementById('trackSelector');
+        if (sel) sel.value = key;
+
+        let pathIdx = 0;
+        let fellBack = false;
+
+        const tryLoadPath = () => {
+          if (this.currentKey !== key) return;
+          if (pathIdx >= track.paths.length) {
+            if (!fellBack) {
+              fellBack = true;
+              this.audioEl = null;
+              this.startSynth(key, { fadeIn, loop, onEnded });
+            }
+            return;
+          }
+
+          const el = new Audio(track.paths[pathIdx]);
+          el.loop = loop;
+          el.volume = this.bgmMuted ? 0 : (fadeIn ? 0.01 : 0.62);
+          this.audioEl = el;
+
+          el.addEventListener('error', () => {
+            pathIdx++;
+            tryLoadPath();
+          }, { once: true });
+
+          if (!loop) {
+            el.addEventListener('timeupdate', () => {
+              if (el.duration && el.duration - el.currentTime <= 3 && !this.bgmMuted) {
+                el.volume = Math.max(0, ((el.duration - el.currentTime) / 3) * 0.62);
+              }
+            });
+            el.addEventListener('ended', () => {
+              if (onEnded) onEnded();
+            });
+          }
+
+          const p = el.play();
+          if (p && p.then) {
+            p.then(() => {
+              if (fadeIn && !this.bgmMuted) {
+                this.fadeTimer = setInterval(() => {
+                  if (!this.audioEl) return clearInterval(this.fadeTimer);
+                  if (this.audioEl.volume < 0.62) {
+                    this.audioEl.volume = Math.min(0.62, this.audioEl.volume + 0.025);
+                  } else {
+                    clearInterval(this.fadeTimer);
+                  }
+                }, 110);
+              }
+            }).catch(() => {
+              pathIdx++;
+              tryLoadPath();
+            });
+          }
+        };
+
+        tryLoadPath();
+      },
+
+      startSynth(key, { fadeIn = false, loop = true, onEnded = null } = {}) {
+        const track = TRACKS[key];
+        if (!track) return;
+        this.synthStep = 0;
+        let masterVol = fadeIn ? 0.01 : 0.085;
+        const maxSteps = loop ? Infinity : 24;
+        const intervalMs = Math.round((60 / track.bpm) * 1000);
+
+        this.synthTimer = setInterval(() => {
+          if (this.currentKey !== key) return clearInterval(this.synthTimer);
+          if (!loop && this.synthStep >= maxSteps) {
+            clearInterval(this.synthTimer);
+            if (onEnded) onEnded();
+            return;
+          }
+          if (fadeIn && masterVol < 0.085) masterVol = Math.min(0.085, masterVol + 0.012);
+          if (!loop && maxSteps - this.synthStep <= 4) masterVol = Math.max(0.005, masterVol * 0.65);
+
+          if (!this.bgmMuted) {
+            this.playMusicBoxNote(track.notes[this.synthStep % track.notes.length], masterVol);
+          }
+          this.synthStep++;
+        }, intervalMs);
+      },
+
+      playMusicBoxNote(freq, vol = 0.08) {
+        this.ensureCtx();
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.75);
+      },
+
+      playBlip(speaker = 'JULIUS') {
+        if (this.sfxMuted) return;
+        this.ensureCtx();
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const voices = {
+          JULIUS:   { freq: 375, type: 'triangle', dur: 0.05, vol: 0.065 },
+          ADRIAN:   { freq: 245, type: 'sawtooth', dur: 0.055, vol: 0.038 },
+          CARTHER:  { freq: 315, type: 'triangle', dur: 0.052, vol: 0.06 },
+          NARRATOR: { freq: 520, type: 'square',   dur: 0.032, vol: 0.03 }
+        };
+        const v = voices[speaker] || voices.NARRATOR;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = v.type;
+        osc.frequency.setValueAtTime(v.freq + (Math.random() * 24 - 12), now);
+        gain.gain.setValueAtTime(v.vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + v.dur);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + v.dur + 0.01);
+      },
+
+      playFootstep(room = 1) {
+        if (this.sfxMuted) return;
+        this.ensureCtx();
+        if (!this.ctx || this.ctx.state === 'running') {
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const baseFreq = room === 2 ? 125 : (room === 4 ? 175 : 148);
+          osc.type = room === 2 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(baseFreq + (Math.random() * 18 - 9), now);
+          osc.frequency.exponentialRampToValueAtTime(55, now + 0.045);
+          gain.gain.setValueAtTime(0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.055);
+        }
+      },
+
+      playDoor() {
+        if (this.sfxMuted) return;
+        this.ensureCtx();
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.linearRampToValueAtTime(280, now + 0.09);
+        osc.frequency.exponentialRampToValueAtTime(110, now + 0.22);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      },
+
+      playPickup() {
+        if (this.sfxMuted) return;
+        this.ensureCtx();
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const now = this.ctx.currentTime;
+        [523.25, 783.99].forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.07);
+          gain.gain.setValueAtTime(0.07, now + i * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.16);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + i * 0.07);
+          osc.stop(now + i * 0.07 + 0.17);
+        });
+      },
+
+      playSliderTick() {
+        if (this.sfxMuted) return;
+        const t = Date.now();
+        if (t - this.lastSliderTick < 55) return;
+        this.lastSliderTick = t;
+        this.ensureCtx();
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(680, now);
+        gain.gain.setValueAtTime(0.025, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.025);
+      },
+
+      playShutter() {
+        if (this.sfxMuted) return;
+        this.ensureCtx();
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const now = this.ctx.currentTime;
+        [0, 0.065].forEach((offset, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(idx === 0 ? 740 : 520, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(95, now + offset + 0.055);
+          gain.gain.setValueAtTime(0.11, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.06);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.065);
+        });
+      },
+
+      playPaperSnap(step = 1) {
+        if (this.sfxMuted) return;
+        this.ensureCtx();
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const now = this.ctx.currentTime;
+        const chord = [392.0, 493.88, 587.33, 783.99];
+        const freq = chord[(step - 1) % chord.length];
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      },
+
+      playUiSelect() {
+        if (this.sfxMuted) return;
+        this.ensureCtx();
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(587.33, now);
+        osc.frequency.setValueAtTime(880, now + 0.035);
+        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.095);
+      },
+
+      playCorrect() {
+        if (this.sfxMuted) return;
+        this.ensureCtx();
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const now = this.ctx.currentTime;
+        [440, 554.37, 659.25].forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.065);
+          gain.gain.setValueAtTime(0.08, now + i * 0.065);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.24);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + i * 0.065);
+          osc.stop(now + i * 0.065 + 0.25);
+        });
+      },
+
+      playWrong() {
+        if (this.sfxMuted) return;
+        this.ensureCtx();
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(165, now);
+        osc.frequency.linearRampToValueAtTime(125, now + 0.22);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      },
+
+      toggleBgmMute() {
+        this.bgmMuted = !this.bgmMuted;
+        document.getElementById('muteBtn').textContent = this.bgmMuted ? '🔇 BGM: OFF' : '🔊 BGM: ON';
+        if (this.audioEl) this.audioEl.volume = this.bgmMuted ? 0 : 0.62;
+      },
+
+      toggleSfxMute() {
+        this.sfxMuted = !this.sfxMuted;
+        document.getElementById('sfxBtn').textContent = this.sfxMuted ? '🔕 SFX: OFF' : '🔔 SFX: ON';
+        if (!this.sfxMuted) this.playUiSelect();
+      }
+    };
+
+    const State = {
+      screen: 'menu',
+      currentRoom: 1,
+      currentLevel: 1,
+      highestUnlocked: 1,
+      completedLevels: new Set(),
+      collectedScraps: new Set(),
+      metAdrian: false,
+      inSelfDoubt: false,
+      roomLighting: 'normal',
+      colorBleedStep: 0,
+      easterEggSolved: false,
+      gameCompleted: false,
+      demoUnlocked: false,
+      selectedTornLetter: null,
+      lastStepCycle: -1
+    };
+
+    /* =========================================================================
+       2. GAME DATA: 10 LEVELS (1-7 PHOTOGRAPHY ONLY, 8-10 PHILAUTIA + PHOTO)
+       ========================================================================= */
+    const LEVELS = [
+      {
+        id: 1,
+        name: 'Discovery — Rule of Thirds',
+        room: 3,
+        spotX: 255, spotY: 220,
+        artTitle: 'Alley Cat on the Thirds',
+        technique: 'Rule of Thirds (Composition)',
+        journalNote: '"Adrian showed me how placing a subject off-center gives it balance. I taped two strings across a cereal box so I can see the grid too."',
+        vfMode: 'thirds',
+        vfPrompt: 'Drag the cardboard viewfinder (or use WASD) so the Alley Cat sits right on one of the 4 string crosshair intersections!',
+        introDialogue: [
+          { speaker: 'JULIUS', expr: 0, text: 'Look at that alley cat perched on the wooden crates... Adrian said never trap a subject dead-center.' },
+          { speaker: 'JULIUS', expr: 0, text: 'Let me hold up my cardboard viewfinder and line the cat up on the string intersection!' }
+        ],
+        questions: [
+          {
+            q: 'Where should you place the main subject when using the Rule of Thirds?',
+            options: ['Dead-center in the middle of the frame', 'Along one of the grid lines or crosshair intersections', 'Cropped completely outside the frame'],
+            correct: 1,
+            explain: 'Placing a subject on a Rule of Thirds intersection creates natural balance and visual tension.'
+          },
+          {
+            q: 'Why did Julius tape two vertical and two horizontal strings across his cardboard box?',
+            options: ['To divide the view into 9 equal parts like a camera grid', 'To block out the sunlight completely', 'To zoom in optically like a telephoto lens'],
+            correct: 0,
+            explain: 'The 3x3 grid helps compose balanced shots even without a digital screen.'
+          }
+        ]
+      },
+      {
+        id: 2,
+        name: 'Technique — Depth of Field',
+        room: 3,
+        spotX: 545, spotY: 215,
+        artTitle: 'Focused Market Vendor',
+        technique: 'Shallow Depth of Field (Bokeh)',
+        journalNote: '"A wide aperture blurs the noisy market behind the subject. I smudged the background with wet water drops and kept the front crisp with charcoal."',
+        vfMode: 'dof',
+        vfPrompt: 'Center the fruit vendor in your viewfinder, then slide the Aperture / Water-Smudge slider until the busy market softly blurs!',
+        sliderLabel: 'Aperture Blur',
+        introDialogue: [
+          { speaker: 'JULIUS', expr: 0, text: 'The market stalls behind the vendor are so busy... Adrian said a wide aperture melts the background away.' },
+          { speaker: 'JULIUS', expr: 0, text: 'If I blur the background with wet water on cardboard, the foreground will pop!' }
+        ],
+        questions: [
+          {
+            q: 'What does a shallow Depth of Field (wide aperture) do to a photograph?',
+            options: ['Makes both foreground and background equally blurry', 'Keeps the main subject sharp while softly blurring the background', 'Turns the entire image black and white'],
+            correct: 1,
+            explain: 'Shallow Depth of Field isolates the subject from background clutter.'
+          },
+          {
+            q: 'Which camera setting primarily controls Depth of Field?',
+            options: ['Aperture (f-stop)', 'Memory card size', 'Battery percentage'],
+            correct: 0,
+            explain: 'A lower f-number (wider aperture) creates a shallower depth of field and stronger bokeh.'
+          }
+        ]
+      },
+      {
+        id: 3,
+        name: 'Imitation — Motion Blur',
+        room: 3,
+        spotX: 760, spotY: 340,
+        artTitle: 'The Speeding Bicycle',
+        technique: 'Motion Blur (Slow Shutter Speed)',
+        journalNote: '"I tried to paint the courier\'s bike before it passed. My thumb dragged across the wet brick pigment—and suddenly you could feel the speed."',
+        vfMode: 'motion',
+        vfPrompt: 'Track the moving bicycle with your cardboard frame and set the Shutter Drag slider to a slower speed to capture dynamic motion streaks!',
+        sliderLabel: 'Shutter Drag',
+        introDialogue: [
+          { speaker: 'JULIUS', expr: 0, text: 'Whoa—that bicycle is flying down the alley! If I drag my thumb across wet paint, it mimics a slow shutter!' }
+        ],
+        questions: [
+          {
+            q: 'Which camera setting creates intentional Motion Blur to show speed?',
+            options: ['A slower Shutter Speed', 'A faster Shutter Speed', 'Turning off the viewfinder grid'],
+            correct: 0,
+            explain: 'A slow shutter speed keeps the sensor exposed longer while the subject moves, creating motion streaks.'
+          },
+          {
+            q: 'What does controlled Motion Blur communicate in street photography?',
+            options: ['That the camera is broken', 'Energy, movement, and passing time', 'That the lens cap was left on'],
+            correct: 1,
+            explain: 'Motion blur conveys speed and life that a frozen, static image sometimes cannot.'
+          }
+        ]
+      },
+      {
+        id: 4,
+        name: 'Perspective — Low Angle',
+        room: 3,
+        spotX: 280, spotY: 430,
+        artTitle: 'The Tall Fruit Stall',
+        technique: 'Low Angle (Worm\'s-Eye View)',
+        journalNote: '"Shooting from down near the cobblestones makes the neighborhood elder and fruit stall look towering and proud, like a monument."',
+        vfMode: 'lowangle',
+        vfPrompt: 'Lower your cardboard viewfinder near the bottom and tilt the Upward Tilt slider to make the fruit stall look tall and heroic!',
+        sliderLabel: 'Upward Tilt',
+        introDialogue: [
+          { speaker: 'JULIUS', expr: 0, text: 'Everyone walks past the elder\'s fruit stall without looking up. Let me kneel down and shoot from a Low Angle!' }
+        ],
+        questions: [
+          {
+            q: 'What visual effect does a Low Angle shot give to a subject?',
+            options: ['Makes them appear small and weak', 'Makes them appear tall, powerful, and dignified', 'Removes all shadows from the scene'],
+            correct: 1,
+            explain: 'Looking upward at a subject grants them stature, strength, and presence.'
+          },
+          {
+            q: 'Where is the camera positioned in a Low Angle (Worm\'s-Eye) shot?',
+            options: ['Below the subject\'s eye level, angled upward', 'Directly overhead looking straight down', 'Behind a closed wall'],
+            correct: 0,
+            explain: 'Positioning the lens low and tilting up exaggerates height and presence.'
+          }
+        ]
+      },
+      {
+        id: 5,
+        name: 'Wide Horizons — Wide-Angle FOV',
+        room: 4,
+        spotX: 300, spotY: 220,
+        artTitle: 'Sweeping City Skyline',
+        technique: 'Wide Field of View (Wide-Angle FOV)',
+        journalNote: '"A wide focal length swallows the whole skyline and street below at once. I curved the rooftops slightly on my cardboard to mimic wide-angle perspective."',
+        vfMode: 'fov',
+        vfPrompt: 'Center the sweeping skyline and widen the Field of View (FOV) slider so both sides of the cityscape fit inside your cardboard frame!',
+        sliderLabel: 'Field of View',
+        introDialogue: [
+          { speaker: 'JULIUS', expr: 0, text: 'From up here on the rooftop, you can see the whole neighborhood! A wide focal length tells the story of the entire street.' }
+        ],
+        questions: [
+          {
+            q: 'What does a Wide-Angle lens (wide Field of View) allow a photographer to capture?',
+            options: ['Only a tiny close-up detail from far away', 'A broad expanse of the environment and surrounding context', 'Only pitch-black silhouettes'],
+            correct: 1,
+            explain: 'Wide-angle lenses capture a large field of view, ideal for cityscapes and environmental storytelling.'
+          },
+          {
+            q: 'How does a wide-angle lens (short focal length) differ from a telephoto lens?',
+            options: ['Wide-angle shows more of the scene; telephoto magnifies distant subjects', 'They produce the exact same framing', 'Telephoto lenses cannot focus on people'],
+            correct: 0,
+            explain: 'Short focal lengths widen the view; long focal lengths zoom in and compress distance.'
+          }
+        ]
+      },
+      {
+        id: 6,
+        name: 'Hidden Window — Natural Framing',
+        room: 4,
+        spotX: 600, spotY: 205,
+        artTitle: 'Brick Archway Overlook',
+        technique: 'Framing Within a Frame',
+        journalNote: '"Adrian taught me to use crumbling arches and windows as natural borders. They pull the viewer\'s eye straight to the streetlamp beyond."',
+        vfMode: 'framing',
+        vfPrompt: 'Move your cardboard viewfinder so the crumbling brick archway neatly borders the glowing streetlamp inside the frame!',
+        introDialogue: [
+          { speaker: 'JULIUS', expr: 0, text: 'That old brick archway on the roof makes a natural border around the streetlamp. A frame inside a frame!' }
+        ],
+        questions: [
+          {
+            q: 'What is "Framing Within a Frame" in photography?',
+            options: ['Putting two physical picture frames on a table', 'Using foreground elements like arches, windows, or branches to surround the subject', 'Cropping a photo until nothing is left'],
+            correct: 1,
+            explain: 'Foreground borders naturally guide the viewer\'s eye toward the main subject and add depth.'
+          },
+          {
+            q: 'Why do photographers use leading lines and natural frames?',
+            options: ['To direct attention straight to the focal point', 'To make the file size smaller', 'To disable autofocus'],
+            correct: 0,
+            explain: 'Leading lines and frames create a visual path directly to the subject.'
+          }
+        ]
+      },
+      {
+        id: 7,
+        name: 'Last Light — Golden Hour',
+        room: 4,
+        spotX: 660, spotY: 420,
+        artTitle: 'Golden Bridge Overpass',
+        technique: 'Directional Lighting & Contrast',
+        journalNote: '"I nailed the angle, the contrast, the long shadows... Yet when I hold my stained cardboard next to Adrian\'s crisp screen, mine still looks like dirty trash."',
+        vfMode: 'lighting',
+        vfPrompt: 'Frame the glowing bridge overpass and balance the Light Contrast slider to capture the warm golden-hour rim light!',
+        sliderLabel: 'Light Contrast',
+        introDialogue: [
+          { speaker: 'JULIUS', expr: 0, text: 'The sun is dipping low across the bridge... The golden light stretches the shadows just like Adrian\'s photos.' },
+          { speaker: 'JULIUS', expr: 1, text: 'If I get this lighting right, maybe my cardboard will finally look like a real photograph...' }
+        ],
+        questions: [
+          {
+            q: 'Why is "Golden Hour" (shortly after sunrise or before sunset) prized by photographers?',
+            options: ['The sun is directly overhead creating harsh shadows', 'The low sun creates soft, warm directional light and long dramatic shadows', 'It is completely dark outside'],
+            correct: 1,
+            explain: 'Golden hour light is warm, diffused, and directional, adding rich depth and mood.'
+          },
+          {
+            q: 'What does side-lighting or rim-lighting emphasize on a subject?',
+            options: ['Texture, shape, and separation from the background', 'Flat, shadowless uniformity', 'Random camera shake'],
+            correct: 0,
+            explain: 'Directional side and rim lighting highlights contours and texture.'
+          }
+        ]
+      },
+      {
+        id: 8,
+        name: 'The Doubt — Yellow Window',
+        room: 2,
+        spotX: 460, spotY: 315,
+        artTitle: 'Shadowed Cardboard Stack',
+        technique: 'Perspective & Self-Doubt',
+        journalNote: '"I know every rule—thirds, bokeh, shutter, angles, golden hour. Why does it still look like worthless scraps? Carther stepped into my doorway while I stared at the floor."',
+        vfMode: 'none',
+        introDialogue: [
+          { speaker: 'JULIUS', expr: 1, text: 'Look at them, Carther... I hung them up and tried every technique Adrian taught me, but they\'re stained with tea and brick dust.' },
+          { speaker: 'JULIUS', expr: 1, text: 'Adrian\'s camera makes clean, perfect light. Mine just looks like a poor kid pretending.' },
+          { speaker: 'CARTHER', expr: 1, text: 'Julius, hold on. You didn\'t just pretend—you built every single one of those by hand.' }
+        ],
+        questions: [
+          {
+            q: 'Julius mastered Rule of Thirds, Depth of Field, and Angles—so why did he suddenly hate his own art?',
+            options: ['Because he forgot all photography techniques', 'Because he unfairly compared his handmade craft to expensive digital perfection', 'Because nobody in the market likes art'],
+            correct: 1,
+            explain: 'Comparison turns genuine skill into self-doubt when we judge ourselves by someone else\'s tools.'
+          },
+          {
+            q: 'Does owning an expensive camera automatically make someone a better artist?',
+            options: ['Yes, only high-end gear creates real art', 'No—vision, composition, and heart belong to the artist, not the machine', 'Only if the camera is brand new'],
+            correct: 1,
+            explain: 'A camera is just a tool; the eye and intention behind the frame create the art.'
+          }
+        ]
+      },
+      {
+        id: 9,
+        name: 'The Outburst — Red Sunset',
+        room: 2,
+        spotX: 690, spotY: 290,
+        artTitle: 'Torn Scraps on the Floor',
+        technique: 'Philautia — Hearing the Truth',
+        journalNote: '"I snapped and ripped my cardboard pieces across the floor. Even when I yelled, Carther stood right there in the doorframe and spoke the truth I needed to hear."',
+        vfMode: 'scrap',
+        introDialogue: [
+          { speaker: 'JULIUS', expr: 2, text: 'I can\'t keep living like this! My art is inferior to real pictures! It\'s just torn trash!' },
+          { speaker: 'CARTHER', expr: 2, text: 'What makes your pictures different from the others is the hard work you put into them. Other pictures are just snapped on a device, while you copy every technique one by one with your hands.' },
+          { speaker: 'CARTHER', expr: 0, text: 'They may look like flaws to your eyes, but that is what makes you, You. You don\'t need to be harsh on yourself—everything about you defines you, and what you have done defines your art.' },
+          { speaker: 'CARTHER', expr: 3, text: 'Your art is unique and beautiful to people\'s eyes. Everyone is themselves, and you are You.' },
+          { speaker: 'JULIUS', expr: 3, text: '...Thank you, Carther. Help me piece these scraps back together.' }
+        ],
+        questions: [
+          {
+            q: 'According to Carther, what makes Julius\'s cardboard pictures truly irreplaceable?',
+            options: ['They are identical to digital phone photos', 'The personal hard work, handmade textures, and authentic flaws Julius puts into every piece', 'They were bought from a luxury store'],
+            correct: 1,
+            explain: 'No camera button can replicate the grit, time, and human touch of Julius\'s handmade craft.'
+          },
+          {
+            q: 'What does "Philautia" (Self-Love) ask Julius to realize about his flaws?',
+            options: ['Hide your flaws until you are perfect', 'Your imperfections and journey are part of what define you and make your voice unique', 'Quit photography forever'],
+            correct: 1,
+            explain: 'Philautia means respecting your own hands, effort, and unique perspective.'
+          }
+        ]
+      },
+      {
+        id: 10,
+        name: 'Philautia — Moonlight Restoration',
+        room: 2,
+        spotX: 460, spotY: 230,
+        artTitle: 'The Wall of Scraps',
+        technique: 'Philautia — True Artist Value',
+        journalNote: '"Under the quiet moonlight, I hung every repaired cardboard piece back on my wall. The creases and tea stains are still there—proof that I built my own lens out of nothing."',
+        vfMode: 'scrap',
+        introDialogue: [
+          { speaker: 'JULIUS', expr: 3, text: 'One last piece to repair and hang on the wall... The room doesn\'t feel empty anymore.' },
+          { speaker: 'CARTHER', expr: 3, text: 'Look around, Julius. Every single technique you learned is right here—in your own colors.' }
+        ],
+        questions: [
+          {
+            q: 'When Julius hangs his repaired cardboard mosaic on the wall, what has finally changed?',
+            options: ['He threw away all his old art and bought a new lens', 'He stopped seeing his budget craft as worthless and recognized his own value as an artist', 'He erased all the photography rules he learned'],
+            correct: 1,
+            explain: 'Self-worth comes from valuing your authentic work, not waiting for expensive equipment.'
+          },
+          {
+            q: 'What is the heart of both photography and Philautia?',
+            options: ['Choosing how you frame the world—and learning to view yourself with kindness and honesty', 'Comparing your work to everyone else\'s', 'Never making mistakes'],
+            correct: 0,
+            explain: 'Reframing how you see yourself is the greatest shot an artist can take.'
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       3. CUSTOM SPRITE SHEET LOADER (AUTO CHROMA-KEY + 16-BIT FALLBACK)
+       ========================================================================= */
+    const SpriteBank = {
+      assets: {},
+      loadedCount: 0,
+      totalCount: 7,
+
+      specs: [
+        {
+          key: 'julius_sheet',
+          candidates: [
+            'sprites/spritesjulius_sheet.jpg',
+            'sprites/spritesjulius_sheet.png',
+            'sprites/julius_sheet.jpg',
+            'sprites/julius_sheet.png',
+            'spritesjulius_sheet.jpg'
+          ],
+          keyWhite: true,
+          grid: [4, 4]
+        },
+        {
+          key: 'adrian_sheet',
+          candidates: [
+            'sprites/spritesadrian_sheet.jpg',
+            'sprites/spritesadrian_sheet.png',
+            'sprites/adrian_sheet.jpg',
+            'sprites/adrian_sheet.png',
+            'spritesadrian_sheet.jpg'
+          ],
+          keyWhite: true,
+          grid: [4, 4]
+        },
+        {
+          key: 'carther_sheet',
+          candidates: [
+            'sprites/spritescarther_sheet.jpg',
+            'sprites/spritescarther_sheet.png',
+            'sprites/carther_sheet.jpg',
+            'sprites/carther_sheet.png',
+            'spritescarther_sheet.jpg'
+          ],
+          keyWhite: true,
+          grid: [4, 4]
+        },
+        {
+          key: 'props_sheet',
+          candidates: [
+            'sprites/PROP.jpg',
+            'sprites/PROP.png',
+            'sprites/props_sheet.jpg',
+            'sprites/props_sheet.png',
+            'PROP.jpg'
+          ],
+          keyWhite: true,
+          grid: [3, 3]
+        },
+        {
+          key: 'julius_portraits',
+          candidates: [
+            'sprites/LOGJULI.jpg',
+            'sprites/LOGJULI.png',
+            'sprites/julius_portraits.jpg',
+            'sprites/julius_portraits.png',
+            'LOGJULI.jpg'
+          ],
+          keyWhite: false,
+          grid: [2, 2]
+        },
+        {
+          key: 'adrian_portraits',
+          candidates: [
+            'sprites/LOGAR.jpg',
+            'sprites/LOGAR.png',
+            'sprites/adrian_portraits.jpg',
+            'sprites/adrian_portraits.png',
+            'LOGAR.jpg'
+          ],
+          keyWhite: true,
+          grid: [2, 2]
+        },
+        {
+          key: 'carther_portraits',
+          candidates: [
+            'sprites/LOGCAR.jpg',
+            'sprites/LOGCAR.png',
+            'sprites/carther_portraits.jpg',
+            'sprites/carther_portraits.png',
+            'LOGCAR.jpg'
+          ],
+          keyWhite: false,
+          grid: [2, 2]
+        }
+      ],
+
+      // Exact 3x3 non-overlapping grid cells so no prop (like the bench) overlaps neighboring sprites
+      propRects: {
+        tripodCamera: [0.01, 0.01, 0.31, 0.31],
+        viewfinder:   [0.34, 0.01, 0.31, 0.31],
+        fruitStall:   [0.67, 0.01, 0.31, 0.31],
+        cat:          [0.01, 0.34, 0.31, 0.31],
+        bicycle:      [0.34, 0.34, 0.31, 0.31],
+        bench:        [0.67, 0.34, 0.31, 0.31],
+        scraps:       [0.01, 0.67, 0.31, 0.31],
+        star:         [0.34, 0.67, 0.31, 0.31],
+        supplies:     [0.67, 0.67, 0.31, 0.31]
+      },
+
+      init() {
+        this.specs.forEach(spec => {
+          const candidates = spec.candidates;
+          let idx = 0;
+          const tryNext = () => {
+            if (idx >= candidates.length) {
+              this.updateBadge();
+              return;
+            }
+            const img = new Image();
+            img.onload = () => {
+              const [cols, rows] = spec.grid || [1, 1];
+              this.assets[spec.key] = spec.keyWhite ? this.chromaKeyWhite(img, cols, rows) : img;
+              this.loadedCount++;
+              this.updateBadge();
+            };
+            img.onerror = () => {
+              idx++;
+              tryNext();
+            };
+            img.src = encodeURI(candidates[idx]);
+          };
+          tryNext();
+        });
+      },
+
+      chromaKeyWhite(img, cols = 1, rows = 1) {
+        const c = document.createElement('canvas');
+        c.width = img.width;
+        c.height = img.height;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        try {
+          const w = c.width;
+          const h = c.height;
+          const id = ctx.getImageData(0, 0, w, h);
+          const d = id.data;
+          const cellW = Math.floor(w / cols);
+          const cellH = Math.floor(h / rows);
+
+          const isLightNeutral = (idx, lumThresh = 195, satThresh = 46) => {
+            const r = d[idx], g = d[idx + 1], b = d[idx + 2];
+            const max = Math.max(r, g, b);
+            const min = Math.min(r, g, b);
+            return max >= lumThresh && (max - min) <= satThresh;
+          };
+
+          // 1. Border flood-fill per grid cell so white eyes/shoes inside characters stay intact
+          for (let gy = 0; gy < rows; gy++) {
+            for (let gx = 0; gx < cols; gx++) {
+              const x0 = gx * cellW;
+              const y0 = gy * cellH;
+              const x1 = (gx === cols - 1) ? w - 1 : (gx + 1) * cellW - 1;
+              const y1 = (gy === rows - 1) ? h - 1 : (gy + 1) * cellH - 1;
+              const cw = x1 - x0 + 1;
+              const visited = new Uint8Array(cw * (y1 - y0 + 1));
+              const q = [];
+
+              const pushIfBg = (px, py) => {
+                const li = (py - y0) * cw + (px - x0);
+                if (visited[li]) return;
+                visited[li] = 1;
+                const pi = (py * w + px) * 4;
+                if (isLightNeutral(pi, 195, 46)) {
+                  d[pi + 3] = 0;
+                  q.push(px, py);
+                }
+              };
+
+              for (let x = x0; x <= x1; x++) {
+                pushIfBg(x, y0);
+                pushIfBg(x, y1);
+              }
+              for (let y = y0; y <= y1; y++) {
+                pushIfBg(x0, y);
+                pushIfBg(x1, y);
+              }
+
+              let head = 0;
+              while (head < q.length) {
+                const cx = q[head++];
+                const cy = q[head++];
+                if (cx > x0) pushIfBg(cx - 1, cy);
+                if (cx < x1) pushIfBg(cx + 1, cy);
+                if (cy > y0) pushIfBg(cx, cy - 1);
+                if (cy < y1) pushIfBg(cx, cy + 1);
+              }
+            }
+          }
+
+          // 2. Clear enclosed pure-white gaps (between legs, inside bicycle spokes & viewfinder frame)
+          for (let i = 0; i < w * h; i++) {
+            const pi = i * 4;
+            if (d[pi + 3] === 0) continue;
+            const r = d[pi], g = d[pi + 1], b = d[pi + 2];
+            if (r >= 242 && g >= 242 && b >= 242) {
+              d[pi + 3] = 0;
+            }
+          }
+
+          // 3. Two-pass anti-fringe cleanup for JPEG compression halos around transparent edges
+          for (let pass = 0; pass < 2; pass++) {
+            const alphaCopy = new Uint8ClampedArray(w * h);
+            for (let i = 0; i < w * h; i++) alphaCopy[i] = d[i * 4 + 3];
+            for (let y = 1; y < h - 1; y++) {
+              for (let x = 1; x < w - 1; x++) {
+                const idx = y * w + x;
+                if (alphaCopy[idx] === 0) continue;
+                const hasTransparentNeighbor =
+                  alphaCopy[idx - 1] === 0 || alphaCopy[idx + 1] === 0 ||
+                  alphaCopy[idx - w] === 0 || alphaCopy[idx + w] === 0;
+                if (hasTransparentNeighbor && isLightNeutral(idx * 4, 165, 58)) {
+                  d[idx * 4 + 3] = 0;
+                }
+              }
+            }
+          }
+
+          ctx.putImageData(id, 0, 0);
+        } catch (e) {
+          c._tainted = true;
+        }
+        return c;
+      },
+
+      updateBadge() {
+        const badge = document.getElementById('spriteStatusBadge');
+        if (!badge) return;
+        const anyTainted = Object.values(this.assets).some(a => a && a._tainted);
+        if (this.loadedCount > 0) {
+          badge.textContent = anyTainted
+            ? `Sprites: ${this.loadedCount}/7 (Offline Blend Mode)`
+            : `Sprites: ${this.loadedCount}/${this.totalCount} ✓`;
+        } else {
+          badge.textContent = `Sprites: 16-bit Built-in`;
+        }
+      },
+
+      drawCharacter(ctx, type, x, y, dir = 'down', isMoving = false, tick = 0, scale = 1.45) {
+        const sheetKey = type === 'JULIUS' ? 'julius_sheet' : (type === 'ADRIAN' ? 'adrian_sheet' : 'carther_sheet');
+        const sheet = this.assets[sheetKey];
+
+        // Ground contact shadow
+        ctx.save();
+        ctx.fillStyle = 'rgba(0,0,0,0.34)';
+        ctx.beginPath();
+        ctx.ellipse(x, y + 18 * scale, 15 * scale, 6 * scale, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (sheet) {
+          // Exact 4x4 grid slicing: Row 0 = Down, Row 1 = Up, Row 2 = Left, Row 3 = Right; Columns 0..3 = Walk Cycle
+          const cols = 4;
+          const rows = 4;
+          const row = dir === 'down' ? 0 : (dir === 'up' ? 1 : (dir === 'left' ? 2 : 3));
+          const walkSeq = [0, 1, 2, 3];
+          const col = isMoving ? walkSeq[Math.floor(tick) % 4] : 0;
+
+          const cw = sheet.width / cols;
+          const ch = sheet.height / rows;
+          const drawW = 54 * scale;
+          const drawH = 54 * scale;
+
+          ctx.translate(x, y - 6 * scale);
+          ctx.imageSmoothingEnabled = false;
+          // If opened offline via file:// where pixel editing is blocked, multiply drops white cleanly
+          if (sheet._tainted) {
+            ctx.globalCompositeOperation = 'multiply';
+            ctx.filter = 'brightness(1.32) contrast(1.12)';
+          }
+          ctx.drawImage(sheet, col * cw, row * ch, cw, ch, -drawW / 2, -drawH / 2, drawW, drawH);
+          ctx.restore();
+          return;
+        }
+
+        // High-detail procedural 16-bit fallback sprite
+        const bob = isMoving ? Math.sin(tick * Math.PI) * 2.5 : 0;
+        const step = isMoving ? Math.sin(tick * Math.PI) * 4 : 0;
+        ctx.translate(x, y + bob);
+        ctx.scale(scale, scale);
+
+        const colors = type === 'JULIUS'
+          ? { hair: '#2b1e16', skin: '#d89b6e', shirt: '#9c9283', pants: '#23272a', shoes: '#6e4c30', accent: '#6b472a' }
+          : (type === 'ADRIAN'
+            ? { hair: '#181a1f', skin: '#e8b692', shirt: '#2b3130', pants: '#1f2226', shoes: '#141517', accent: '#111111' }
+            : { hair: '#2c1c14', skin: '#d6976a', shirt: '#1d56d8', pants: '#182442', shoes: '#eef2fa', accent: '#3d7cf5' });
+
+        // Legs & shoes
+        ctx.fillStyle = colors.pants;
+        ctx.fillRect(-9, 4 + step * 0.5, 7, 11);
+        ctx.fillRect(2, 4 - step * 0.5, 7, 11);
+        ctx.fillStyle = colors.shoes;
+        ctx.fillRect(-10, 14 + step * 0.5, 8, 5);
+        ctx.fillRect(2, 14 - step * 0.5, 8, 5);
+
+        // Torso
+        ctx.fillStyle = '#141210';
+        ctx.fillRect(-12, -11, 24, 17);
+        ctx.fillStyle = colors.shirt;
+        ctx.fillRect(-10, -9, 20, 14);
+
+        // Character-specific details
+        if (type === 'JULIUS') {
+          // Crossbody messenger bag strap + charcoal smudge
+          ctx.fillStyle = colors.accent;
+          ctx.beginPath();
+          ctx.moveTo(-9, -9);
+          ctx.lineTo(9, 4);
+          ctx.lineTo(6, 6);
+          ctx.lineTo(-10, -6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillRect(6, 0, 7, 7);
+          ctx.fillStyle = 'rgba(35,32,28,0.45)';
+          ctx.fillRect(-5, -4, 4, 4);
+        } else if (type === 'ADRIAN') {
+          // DSLR camera on chest
+          ctx.fillStyle = '#dfe5eb';
+          ctx.fillRect(-3, -9, 6, 13);
+          ctx.fillStyle = '#111214';
+          ctx.fillRect(-5, -4, 10, 7);
+          ctx.fillStyle = '#4e91c9';
+          ctx.fillRect(-2, -2, 4, 4);
+        } else {
+          // Carther button placket
+          ctx.fillStyle = '#133b9c';
+          ctx.fillRect(-1, -9, 2, 14);
+        }
+
+        // Head & Hair
+        ctx.fillStyle = '#141210';
+        ctx.fillRect(-11, -27, 22, 18);
+        ctx.fillStyle = colors.skin;
+        ctx.fillRect(-9, -24, 18, 14);
+        ctx.fillStyle = colors.hair;
+        ctx.fillRect(-11, -29, 22, 8);
+        ctx.fillRect(-11, -25, 3, 7);
+        ctx.fillRect(8, -25, 3, 7);
+
+        if (dir !== 'up') {
+          ctx.fillStyle = '#141210';
+          const eyeOffsetX = dir === 'left' ? -3 : (dir === 'right' ? 3 : 0);
+          ctx.fillRect(-5 + eyeOffsetX, -19, 3, 4);
+          ctx.fillRect(3 + eyeOffsetX, -19, 3, 4);
+        }
+        ctx.restore();
+      },
+
+      drawProp(ctx, key, x, y, w, h) {
+        const sheet = this.assets.props_sheet;
+        const rect = this.propRects[key];
+        if (sheet && rect) {
+          ctx.save();
+          ctx.imageSmoothingEnabled = false;
+          if (sheet._tainted) {
+            ctx.globalCompositeOperation = 'multiply';
+            ctx.filter = 'brightness(1.32) contrast(1.12)';
+          }
+          ctx.drawImage(
+            sheet,
+            rect[0] * sheet.width, rect[1] * sheet.height,
+            rect[2] * sheet.width, rect[3] * sheet.height,
+            x - w / 2, y - h / 2, w, h
+          );
+          ctx.restore();
+          return;
+        }
+
+        // Crisp 16-bit procedural fallback props
+        ctx.save();
+        ctx.translate(x, y);
+        if (key === 'tripodCamera') {
+          ctx.strokeStyle = '#2d3338';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(0, -4); ctx.lineTo(-14, 22);
+          ctx.moveTo(0, -4); ctx.lineTo(14, 22);
+          ctx.moveTo(0, -4); ctx.lineTo(0, 24);
+          ctx.stroke();
+          ctx.fillStyle = '#1b1d21';
+          ctx.fillRect(-11, -16, 22, 13);
+          ctx.fillStyle = '#4c8cc4';
+          ctx.beginPath(); ctx.arc(4, -9, 5, 0, Math.PI * 2); ctx.fill();
+        } else if (key === 'cat') {
+          ctx.fillStyle = '#d97a38';
+          ctx.fillRect(-10, -6, 18, 14);
+          ctx.fillRect(-8, -15, 13, 10);
+          ctx.beginPath();
+          ctx.moveTo(-8, -15); ctx.lineTo(-5, -21); ctx.lineTo(-2, -15);
+          ctx.moveTo(0, -15); ctx.lineTo(3, -21); ctx.lineTo(5, -15);
+          ctx.fill();
+          ctx.fillStyle = '#171513';
+          ctx.fillRect(-5, -12, 2, 2); ctx.fillRect(0, -12, 2, 2);
+        } else if (key === 'fruitStall') {
+          ctx.fillStyle = '#6e4728';
+          ctx.fillRect(-w * 0.42, 0, w * 0.84, h * 0.42);
+          const stripes = ['#c93b2b', '#e6b84c', '#4b9c5e'];
+          for (let i = 0; i < 6; i++) {
+            ctx.fillStyle = stripes[i % 3];
+            ctx.fillRect(-w * 0.45 + i * (w * 0.15), -h * 0.42, w * 0.15, h * 0.34);
+          }
+          ctx.strokeStyle = '#171513';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(-w * 0.45, -h * 0.42, w * 0.9, h * 0.34);
+        } else if (key === 'bench') {
+          ctx.fillStyle = '#7a4f2d';
+          ctx.fillRect(-w * 0.44, -10, w * 0.88, 18);
+          ctx.strokeStyle = '#171513';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(-w * 0.44, -10, w * 0.88, 18);
+        } else if (key === 'bicycle') {
+          ctx.strokeStyle = '#2d8a7e';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(-14, 8, 9, 0, Math.PI * 2);
+          ctx.arc(14, 8, 9, 0, Math.PI * 2);
+          ctx.moveTo(-14, 8); ctx.lineTo(0, -4); ctx.lineTo(14, 8);
+          ctx.stroke();
+        } else if (key === 'scraps') {
+          const cols = ['#4678b8', '#c94336', '#e6b84c', '#7d5ba6'];
+          cols.forEach((c, i) => {
+            ctx.fillStyle = '#c9b18c';
+            ctx.fillRect(-16 + (i % 2) * 18, -12 + Math.floor(i / 2) * 14, 14, 10);
+            ctx.fillStyle = c;
+            ctx.fillRect(-13 + (i % 2) * 18, -10 + Math.floor(i / 2) * 14, 8, 6);
+          });
+        } else {
+          ctx.fillStyle = '#8c7250';
+          ctx.fillRect(-10, -8, 20, 16);
+        }
+        ctx.restore();
+      },
+
+      drawPortrait(ctx, speaker, expr = 0) {
+        const w = ctx.canvas.width;
+        const h = ctx.canvas.height;
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, w, h);
+
+        const sheetKey = speaker === 'JULIUS' ? 'julius_portraits'
+          : (speaker === 'ADRIAN' ? 'adrian_portraits'
+          : (speaker === 'CARTHER' ? 'carther_portraits' : null));
+
+        const sheet = sheetKey ? this.assets[sheetKey] : null;
+        if (sheet) {
+          const col = expr % 2;
+          const row = Math.floor(expr / 2) % 2;
+          const cw = sheet.width / 2;
+          const ch = sheet.height / 2;
+          ctx.save();
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(sheet, col * cw, row * ch, cw, ch, 4, 4, w - 8, h - 8);
+          ctx.restore();
+          return;
+        }
+
+        // Procedural Undertale-style bust portrait fallback
+        if (speaker === 'NARRATOR') {
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(20, 26, w - 40, h - 52);
+          ctx.beginPath();
+          ctx.moveTo(40, 26); ctx.lineTo(40, h - 26);
+          ctx.moveTo(w - 40, 26); ctx.lineTo(w - 40, h - 26);
+          ctx.moveTo(20, 42); ctx.lineTo(w - 20, 42);
+          ctx.moveTo(20, h - 42); ctx.lineTo(w - 20, h - 42);
+          ctx.stroke();
+          return;
+        }
+
+        const p = speaker === 'JULIUS'
+          ? { hair: '#2b1e16', skin: '#d89b6e', shirt: '#9c9283', strap: '#6b472a' }
+          : (speaker === 'ADRIAN'
+            ? { hair: '#181a1f', skin: '#e8b692', shirt: '#2b3130', strap: '#111111' }
+            : { hair: '#2c1c14', skin: '#d6976a', shirt: '#1d56d8', strap: '#133b9c' });
+
+        // Shoulders
+        ctx.fillStyle = p.shirt;
+        ctx.fillRect(18, 62, 60, 30);
+        if (speaker === 'JULIUS') {
+          ctx.fillStyle = p.strap;
+          ctx.beginPath();
+          ctx.moveTo(24, 62); ctx.lineTo(62, 92); ctx.lineTo(52, 92); ctx.lineTo(18, 68);
+          ctx.fill();
+        }
+        // Head
+        ctx.fillStyle = p.skin;
+        ctx.fillRect(28, 24, 40, 38);
+        ctx.fillStyle = p.hair;
+        ctx.fillRect(24, 14, 48, 18);
+        ctx.fillRect(24, 24, 6, 18);
+        ctx.fillRect(66, 24, 6, 18);
+
+        // Eyes & expression
+        ctx.fillStyle = '#141210';
+        ctx.fillRect(36, 38, 6, 7);
+        ctx.fillRect(54, 38, 6, 7);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(37, 39, 2, 2);
+        ctx.fillRect(55, 39, 2, 2);
+
+        // Eyebrows & mouth
+        ctx.strokeStyle = '#141210';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        if (expr === 1) {
+          ctx.moveTo(34, 34); ctx.lineTo(42, 32);
+          ctx.moveTo(62, 34); ctx.lineTo(54, 32);
+          ctx.moveTo(42, 54); ctx.quadraticCurveTo(48, 50, 54, 54);
+        } else if (expr === 2) {
+          ctx.moveTo(34, 32); ctx.lineTo(43, 36);
+          ctx.moveTo(62, 32); ctx.lineTo(53, 36);
+          ctx.strokeRect(41, 50, 14, 6);
+        } else {
+          ctx.moveTo(34, 33); ctx.lineTo(42, 33);
+          ctx.moveTo(54, 33); ctx.lineTo(62, 33);
+          ctx.moveTo(41, 51); ctx.quadraticCurveTo(48, 56, 55, 51);
+        }
+        ctx.stroke();
+      }
+    };
+
+    /* =========================================================================
+       4. 4-ROOM OVERWORLD ENGINE (950 x 829 SQUARE-PROPORTIONED FRAME)
+       ========================================================================= */
+    const WORLD_W = 950;
+    const WORLD_H = 829;
+
+    const Player = {
+      x: 475,
+      y: 635,
+      dir: 'up',
+      speed: 255,
+      moving: false,
+      animTick: 0
+    };
+
+    const Keys = {};
+    const TouchDir = { up: false, down: false, left: false, right: false };
+
+    const ROOM_INFO = {
+      1: {
+        tag: 'ROOM 1: STREET CORNER (STARTING AREA)',
+        bgm: 'temporary'
+      },
+      2: {
+        tag: 'ROOM 2: JULIUS\'S ROOM (MAIN HALL & GALLERY)',
+        bgm: 'sitting'
+      },
+      3: {
+        tag: 'ROOM 3: LOWER MARKET & ALLEY (PHOTO ZONE 1)',
+        bgm: 'steps'
+      },
+      4: {
+        tag: 'ROOM 4: ROOFTOP & BRIDGE OVERLOOK (PHOTO ZONE 2)',
+        bgm: 'steps'
+      }
+    };
+
+    function setRoom(roomNum, spawnX, spawnY, dir = 'up') {
+      State.currentRoom = roomNum;
+      Player.x = spawnX;
+      Player.y = spawnY;
+      Player.dir = dir;
+      updateRoomStoryState();
+      updateObjectiveHUD();
+      const info = ROOM_INFO[roomNum];
+      if (info && info.bgm) {
+        AudioMgr.playTrack(info.bgm);
+      }
+    }
+
+    function updateRoomStoryState() {
+      const lvl = State.highestUnlocked;
+      if (lvl >= 8 && !State.gameCompleted) {
+        State.inSelfDoubt = true;
+        if (lvl === 8) State.roomLighting = 'yellow';
+        else if (lvl === 9) State.roomLighting = 'red';
+        else if (lvl >= 10) State.roomLighting = 'moonlight';
+      } else if (State.gameCompleted) {
+        State.inSelfDoubt = false;
+        State.roomLighting = 'restored';
+      } else {
+        State.inSelfDoubt = false;
+        State.roomLighting = 'normal';
+      }
+    }
+
+    function updateObjectiveHUD() {
+      const tagEl = document.getElementById('roomTag');
+      const mainEl = document.getElementById('objMain');
+      const scrapEl = document.getElementById('scrapHudBadge');
+      if (scrapEl) {
+        scrapEl.textContent = `Scavenged Scraps: ${State.collectedScraps.size} / 6`;
+      }
+      if (!tagEl || !mainEl) return;
+
+      if (State.screen === 'menu') {
+        tagEl.textContent = 'MAIN MENU — THE CARDBOARD LENS';
+        mainEl.textContent = 'Press Play to step onto the street with Julius Aron.';
+        return;
+      }
+      if (State.screen === 'level') {
+        tagEl.textContent = 'LEVEL SELECT — 10 CHAPTERS';
+        mainEl.textContent = 'Select any unlocked chapter to jump straight into that scene.';
+        return;
+      }
+      if (State.screen === 'arts') {
+        tagEl.textContent = 'ARTS GALLERY — JULIUS\'S SCRAPBOOK';
+        mainEl.textContent = 'Click any completed cardboard piece to read Julius\'s journal note.';
+        return;
+      }
+
+      tagEl.textContent = ROOM_INFO[State.currentRoom].tag;
+
+      if (!State.metAdrian) {
+        mainEl.textContent = 'Walk up to Adrian by his camera and press [E / Space] to talk.';
+        return;
+      }
+
+      if (State.gameCompleted) {
+        mainEl.textContent = 'All 10 artworks restored! Explore freely or inspect your wall frames.';
+        return;
+      }
+
+      const nextLvl = LEVELS.find(l => l.id === State.highestUnlocked) || LEVELS[9];
+      const roomNames = {
+        1: 'Room 1 (Street Corner)',
+        2: 'Room 2 (Julius\'s Room)',
+        3: 'Room 3 (Lower Market — West Door)',
+        4: 'Room 4 (Rooftop Overlook — East Door)'
+      };
+      if (State.currentRoom !== nextLvl.room) {
+        mainEl.textContent = `Next: Level ${nextLvl.id} (${nextLvl.artTitle}) → Go to ${roomNames[nextLvl.room]}`;
+      } else {
+        mainEl.textContent = `Level ${nextLvl.id}: Walk to the glowing ★ spot (${nextLvl.artTitle}) and press [E / Space]!`;
+      }
+    }
+
+    function getRoomEntities(room) {
+      const list = [];
+
+      if (room === 1) {
+        // North Door -> Room 2
+        list.push({
+          type: 'door', x: 475, y: 92, w: 132, h: 44, label: 'JULIUS\'S ROOM ▲',
+          onInteract: () => {
+            if (!State.metAdrian) {
+              Dialogue.start([
+                { speaker: 'JULIUS', expr: 0, text: 'Wait—that street photographer over there has a real camera! I should talk to him first.' }
+              ]);
+              return;
+            }
+            AudioMgr.playDoor();
+            setRoom(2, 475, 705, 'up');
+          }
+        });
+
+        // Adrian NPC
+        list.push({
+          type: 'npc', char: 'ADRIAN', x: 385, y: 315, dir: 'down', name: 'ADRIAN',
+          onInteract: () => {
+            if (!State.metAdrian) {
+              State.metAdrian = true;
+              updateObjectiveHUD();
+              Dialogue.start([
+                { speaker: 'JULIUS', expr: 0, text: 'Excuse me, mister... what is that heavy black box with the glass eye?' },
+                { speaker: 'ADRIAN', expr: 0, text: 'Haha, this? It\'s a DSLR camera. Here, look through the viewfinder—see how it frames the street?' },
+                { speaker: 'JULIUS', expr: 0, text: 'Whoa!! Everything looks like a painting... Look how sharp the foreground is!' },
+                { speaker: 'ADRIAN', expr: 1, text: 'I\'m Adrian. That\'s called Depth of Field—and with Rule of Thirds, Low Angles, and Golden Hour light, you can turn any ordinary alley into art.' },
+                { speaker: 'JULIUS', expr: 1, text: 'I could never afford a real camera... but I have an empty cereal box and string! I can build my own viewfinder and paint what I see!' },
+                { speaker: 'ADRIAN', expr: 3, text: 'That\'s the spirit, kid! Grab some pigments around the street, head through your room to the Market (West) or Rooftop (East), and show me what you frame.' }
+              ]);
+            } else {
+              Dialogue.start([
+                { speaker: 'ADRIAN', expr: 0, text: 'Remember, Julius: a camera only captures light. Your eye and framing are what make it art! Head North into your room to reach the Market and Rooftop.' }
+              ]);
+            }
+          }
+        });
+
+        // Tripod camera prop
+        list.push({
+          type: 'prop', propKey: 'tripodCamera', x: 300, y: 315, w: 60, h: 94,
+          onInteract: () => {
+            Dialogue.start([
+              { speaker: 'NARRATOR', expr: 0, text: '* Adrian\'s heavy DSLR rests on an aluminum tripod. The glass lens reflects the afternoon sky.' }
+            ]);
+          }
+        });
+
+        // Scavenged street supplies (disappear once Julius picks them up!)
+        const scraps = [
+          { id: 'charcoal', x: 230, y: 555, name: 'Charcoal Ash', msg: '* You scooped black charcoal ash from a cold street grill. Perfect for crisp outlines and shadows!' },
+          { id: 'brick', x: 715, y: 270, name: 'Crushed Red Brick', msg: '* You gathered terracotta dust from a chipped red brick. Warm sunset tones!' },
+          { id: 'tea', x: 720, y: 615, name: 'Used Tea Bags', msg: '* Discarded tea bags from a corner stall. Great for warm sepia washes!' }
+        ];
+        scraps.forEach(s => {
+          if (State.collectedScraps.has(s.id)) return;
+          list.push({
+            type: 'prop', propKey: 'supplies', x: s.x, y: s.y, w: 62, h: 48,
+            onInteract: () => {
+              State.collectedScraps.add(s.id);
+              AudioMgr.playPickup();
+              updateObjectiveHUD();
+              Dialogue.start([{ speaker: 'NARRATOR', expr: 0, text: s.msg }]);
+            }
+          });
+        });
+
+        // Wooden Bench
+        list.push({
+          type: 'prop', propKey: 'bench', x: 645, y: 475, w: 112, h: 84,
+          onInteract: () => {
+            Dialogue.start([
+              { speaker: 'JULIUS', expr: 0, text: 'This old wooden bench is where I flatten my scavenged grocery cardboard before cutting out my viewfinder.' }
+            ]);
+          }
+        });
+      }
+
+      if (room === 2) {
+        // South Door -> Room 1
+        list.push({
+          type: 'door', x: 475, y: 760, w: 132, h: 42, label: '▼ STREET CORNER',
+          onInteract: () => {
+            AudioMgr.playDoor();
+            setRoom(1, 475, 152, 'down');
+          }
+        });
+
+        // West Door -> Room 3 (Lower Market)
+        list.push({
+          type: 'door', x: 74, y: 435, w: 44, h: 120, label: '◀ MARKET',
+          onInteract: () => {
+            AudioMgr.playDoor();
+            setRoom(3, 818, 435, 'left');
+          }
+        });
+
+        // East Door -> Room 4 (Rooftop Overlook)
+        list.push({
+          type: 'door', x: 876, y: 435, w: 44, h: 120, label: 'ROOFTOP ▶',
+          onInteract: () => {
+            AudioMgr.playDoor();
+            setRoom(4, 132, 435, 'right');
+          }
+        });
+
+        // 10 Gallery Picture Frames lined up along the North Wall
+        for (let i = 0; i < 10; i++) {
+          const fx = 178 + i * 66;
+          const fy = 114;
+          const lvl = LEVELS[i];
+          list.push({
+            type: 'frame', lvlId: lvl.id, x: fx, y: fy, w: 54, h: 42,
+            onInteract: () => {
+              if (State.completedLevels.has(lvl.id) || State.demoUnlocked) {
+                openInspectModal(lvl);
+              } else {
+                Dialogue.start([
+                  { speaker: 'NARRATOR', expr: 0, text: `* Frame #${lvl.id} (${lvl.artTitle}) — Still an empty cardboard backing waiting for Julius's next shot.` }
+                ]);
+              }
+            }
+          });
+        }
+
+        // Carther in Room 2 during Levels 8-10 or after completion
+        if (State.highestUnlocked >= 8 || State.gameCompleted) {
+          const cx = State.highestUnlocked === 9 ? 824 : 565;
+          const cy = State.highestUnlocked === 9 ? 435 : 460;
+          list.push({
+            type: 'npc', char: 'CARTHER', x: cx, y: cy, dir: 'left', name: 'CARTHER',
+            onInteract: () => {
+              if (State.gameCompleted) {
+                Dialogue.start([
+                  { speaker: 'CARTHER', expr: 3, text: 'Look at that wall, Julius. Every single piece is yours—no expensive lens could ever copy the soul you put into those scraps.' }
+                ]);
+              } else {
+                Dialogue.start([
+                  { speaker: 'CARTHER', expr: 0, text: 'I\'m right here, Julius. Walk over to the glowing spot in the room when you\'re ready to talk and piece things back together.' }
+                ]);
+              }
+            }
+          });
+        }
+
+        // Torn scraps prop on floor in Levels 9-10
+        if (State.highestUnlocked >= 9 && !State.gameCompleted) {
+          list.push({
+            type: 'prop', propKey: 'scraps', x: 645, y: 495, w: 76, h: 56,
+            onInteract: () => {
+              Dialogue.start([
+                { speaker: 'JULIUS', expr: 1, text: 'My torn cardboard scraps are scattered across the floorboards... Step onto the glowing ★ marker to piece them back together.' }
+              ]);
+            }
+          });
+        }
+      }
+
+      if (room === 3) {
+        // East Door -> Room 2
+        list.push({
+          type: 'door', x: 876, y: 435, w: 44, h: 120, label: 'MY ROOM ▶',
+          onInteract: () => {
+            AudioMgr.playDoor();
+            setRoom(2, 132, 435, 'right');
+          }
+        });
+
+        // Market Props
+        list.push({
+          type: 'prop', propKey: 'cat', x: 245, y: 230, w: 62, h: 62,
+          onInteract: () => Dialogue.start([{ speaker: 'NARRATOR', expr: 0, text: '* A stray orange alley cat watches you curiously from atop a wooden crate.' }])
+        });
+        list.push({
+          type: 'prop', propKey: 'fruitStall', x: 540, y: 215, w: 118, h: 96,
+          onInteract: () => Dialogue.start([{ speaker: 'NARRATOR', expr: 0, text: '* A colorful striped fruit stall bustling with baskets of mangoes and oranges.' }])
+        });
+        list.push({
+          type: 'prop', propKey: 'bicycle', x: 745, y: 420, w: 112, h: 86,
+          onInteract: () => Dialogue.start([{ speaker: 'NARRATOR', expr: 0, text: '* A courier\'s turquoise bicycle leaning near the alley lane, ready to speed past.' }])
+        });
+        list.push({
+          type: 'prop', propKey: 'fruitStall', x: 245, y: 630, w: 116, h: 94,
+          onInteract: () => Dialogue.start([{ speaker: 'NARRATOR', expr: 0, text: '* The neighborhood elder\'s tall fruit canopy—impressive when viewed from down near the cobblestones.' }])
+        });
+
+        // Extra scavenged art materials in the Market (disappear on pickup!)
+        const marketScraps = [
+          { id: 'string', x: 430, y: 620, msg: '* You found clean white butcher\'s twine and a flat cereal box—ideal for Rule-of-Thirds crosshairs!' },
+          { id: 'berry', x: 650, y: 650, msg: '* Crushed dark berries and an old ink bottle cap. Rich indigo and violet tones!' }
+        ];
+        marketScraps.forEach(s => {
+          if (State.collectedScraps.has(s.id)) return;
+          list.push({
+            type: 'prop', propKey: 'supplies', x: s.x, y: s.y, w: 60, h: 46,
+            onInteract: () => {
+              State.collectedScraps.add(s.id);
+              AudioMgr.playPickup();
+              updateObjectiveHUD();
+              Dialogue.start([{ speaker: 'NARRATOR', expr: 0, text: s.msg }]);
+            }
+          });
+        });
+      }
+
+      if (room === 4) {
+        // West Door -> Room 2
+        list.push({
+          type: 'door', x: 74, y: 435, w: 44, h: 120, label: '◀ MY ROOM',
+          onInteract: () => {
+            AudioMgr.playDoor();
+            setRoom(2, 818, 435, 'left');
+          }
+        });
+
+        list.push({
+          type: 'prop', propKey: 'bench', x: 450, y: 530, w: 114, h: 84,
+          onInteract: () => Dialogue.start([{ speaker: 'JULIUS', expr: 0, text: 'From this rooftop bench, you can watch the sunset stretch all the way across the city bridge.' }])
+        });
+
+        // Scavenged rooftop pigment (disappears on pickup!)
+        if (!State.collectedScraps.has('ochre')) {
+          list.push({
+            type: 'prop', propKey: 'supplies', x: 250, y: 620, w: 60, h: 46,
+            onInteract: () => {
+              State.collectedScraps.add('ochre');
+              AudioMgr.playPickup();
+              updateObjectiveHUD();
+              Dialogue.start([
+                { speaker: 'NARRATOR', expr: 0, text: '* You picked up weathered yellow chalk and a clean brush stub left near the rooftop parapet.' }
+              ]);
+            }
+          });
+        }
+      }
+
+      // Glowing Photo Spots for unlocked levels in this room
+      LEVELS.filter(l => l.room === room).forEach(lvl => {
+        const isUnlocked = lvl.id <= State.highestUnlocked || State.demoUnlocked;
+        const isDone = State.completedLevels.has(lvl.id);
+        if (isUnlocked) {
+          list.push({
+            type: 'spot',
+            lvl,
+            isDone,
+            x: lvl.spotX,
+            y: lvl.spotY,
+            onInteract: () => triggerLevelEncounter(lvl)
+          });
+        }
+      });
+
+      return list;
+    }
+
+    /* =========================================================================
+       5. DIALOGUE SYSTEM (UNDERTALE TYPEWRITER + VOICE BLIPS)
+       ========================================================================= */
+    const Dialogue = {
+      active: false,
+      queue: [],
+      index: 0,
+      charIndex: 0,
+      timer: null,
+      onComplete: null,
+
+      start(lines, onComplete = null) {
+        if (!lines || lines.length === 0) {
+          if (onComplete) onComplete();
+          return;
+        }
+        this.active = true;
+        this.queue = lines;
+        this.index = 0;
+        this.onComplete = onComplete;
+        document.getElementById('dialogueBox').classList.add('active');
+        this.showLine();
+      },
+
+      showLine() {
+        clearInterval(this.timer);
+        const line = this.queue[this.index];
+        const speakerEl = document.getElementById('dialogueSpeaker');
+        const textEl = document.getElementById('dialogueText');
+        const pCanvas = document.getElementById('portraitCanvas');
+
+        speakerEl.textContent = line.speaker || 'JULIUS';
+        textEl.textContent = '';
+        SpriteBank.drawPortrait(pCanvas.getContext('2d'), line.speaker || 'JULIUS', line.expr || 0);
+
+        this.charIndex = 0;
+        const fullText = line.text || '';
+        this.timer = setInterval(() => {
+          if (this.charIndex < fullText.length) {
+            const ch = fullText[this.charIndex++];
+            textEl.textContent += ch;
+            if (ch !== ' ' && this.charIndex % 2 === 1) {
+              AudioMgr.playBlip(line.speaker || 'JULIUS');
+            }
+          } else {
+            clearInterval(this.timer);
+          }
+        }, 22);
+      },
+
+      advance() {
+        if (!this.active) return;
+        const line = this.queue[this.index];
+        const textEl = document.getElementById('dialogueText');
+        if (this.charIndex < line.text.length) {
+          clearInterval(this.timer);
+          this.charIndex = line.text.length;
+          textEl.textContent = line.text;
+          return;
+        }
+        this.index++;
+        if (this.index < this.queue.length) {
+          this.showLine();
+        } else {
+          this.active = false;
+          clearInterval(this.timer);
+          document.getElementById('dialogueBox').classList.remove('active');
+          const cb = this.onComplete;
+          this.onComplete = null;
+          if (cb) cb();
+        }
+      }
+    };
+
+    /* =========================================================================
+       6. PROCEDURAL CARDBOARD ARTWORK RENDERER (FOR GALLERY, QUIZ & FRAMES)
+       ========================================================================= */
+    function drawCardboardArt(canvas, lvlId, isScrambled = false) {
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // Base cardboard texture
+      ctx.fillStyle = '#cbb38f';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(0,0,0,0.06)';
+      for (let x = 0; x < w; x += 8) ctx.fillRect(x, 0, 2, h);
+
+      if (isScrambled) {
+        ctx.strokeStyle = '#3d342b';
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 14; i++) {
+          ctx.beginPath();
+          ctx.moveTo(Math.random() * w, Math.random() * h);
+          ctx.bezierCurveTo(Math.random() * w, Math.random() * h, Math.random() * w, Math.random() * h, Math.random() * w, Math.random() * h);
+          ctx.stroke();
+        }
+        return;
+      }
+
+      ctx.save();
+      if (lvlId === 1) {
+        // Alley Cat on Rule of Thirds
+        ctx.fillStyle = '#8b7355';
+        ctx.fillRect(w * 0.52, h * 0.48, w * 0.42, h * 0.45);
+        // Cat at top-right third
+        ctx.fillStyle = '#d97a41';
+        ctx.beginPath(); ctx.ellipse(w * 0.67, h * 0.38, w * 0.08, h * 0.11, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(w * 0.67, h * 0.25, w * 0.06, 0, Math.PI * 2); ctx.fill();
+        // Rule of thirds string lines
+        ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(w / 3, 0); ctx.lineTo(w / 3, h);
+        ctx.moveTo((w * 2) / 3, 0); ctx.lineTo((w * 2) / 3, h);
+        ctx.moveTo(0, h / 3); ctx.lineTo(w, h / 3);
+        ctx.moveTo(0, (h * 2) / 3); ctx.lineTo(w, (h * 2) / 3);
+        ctx.stroke();
+      } else if (lvlId === 2) {
+        // Shallow Depth of Field Market Vendor
+        ctx.fillStyle = 'rgba(217, 122, 65, 0.35)';
+        ctx.beginPath(); ctx.arc(w * 0.22, h * 0.35, 24, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(88, 166, 110, 0.35)';
+        ctx.beginPath(); ctx.arc(w * 0.8, h * 0.3, 28, 0, Math.PI * 2); ctx.fill();
+        // Crisp foreground vendor
+        ctx.fillStyle = '#2b241e';
+        ctx.fillRect(w * 0.41, h * 0.36, w * 0.18, h * 0.56);
+        ctx.fillStyle = '#d89b6e';
+        ctx.beginPath(); ctx.arc(w * 0.5, h * 0.26, w * 0.075, 0, Math.PI * 2); ctx.fill();
+      } else if (lvlId === 3) {
+        // Motion Blur Bicycle
+        for (let i = 0; i < 6; i++) {
+          ctx.fillStyle = `rgba(180, 65, 45, ${0.12 + i * 0.08})`;
+          ctx.fillRect(w * (0.14 + i * 0.07), h * 0.44, w * 0.28, h * 0.16);
+        }
+        ctx.strokeStyle = '#1b3b36';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(w * 0.56, h * 0.64, h * 0.16, 0, Math.PI * 2);
+        ctx.arc(w * 0.78, h * 0.64, h * 0.16, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (lvlId === 4) {
+        // Low Angle Tall Fruit Stall
+        ctx.fillStyle = '#b83b2a';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.18, h * 0.32);
+        ctx.lineTo(w * 0.82, h * 0.32);
+        ctx.lineTo(w * 0.72, h * 0.12);
+        ctx.lineTo(w * 0.28, h * 0.12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#5e3c22';
+        ctx.fillRect(w * 0.24, h * 0.32, 10, h * 0.62);
+        ctx.fillRect(w * 0.72, h * 0.32, 10, h * 0.62);
+      } else if (lvlId === 5) {
+        // Wide-Angle City Skyline
+        const heights = [0.45, 0.62, 0.38, 0.72, 0.52, 0.65, 0.42];
+        heights.forEach((bh, idx) => {
+          ctx.fillStyle = idx % 2 === 0 ? '#3b4a5e' : '#576880';
+          const bw = w / heights.length;
+          ctx.fillRect(idx * bw + 2, h * (1 - bh), bw - 4, h * bh);
+        });
+      } else if (lvlId === 6) {
+        // Framing within a Frame (Brick Archway)
+        ctx.fillStyle = '#e6b84c';
+        ctx.beginPath(); ctx.arc(w * 0.5, h * 0.46, 16, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#7a3b2e';
+        ctx.fillRect(0, 0, w * 0.22, h);
+        ctx.fillRect(w * 0.78, 0, w * 0.22, h);
+        ctx.fillRect(0, 0, w, h * 0.2);
+      } else if (lvlId === 7) {
+        // Golden Hour Bridge Overpass
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, '#f0a848');
+        grad.addColorStop(1, '#9c4e2c');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#241b15';
+        ctx.fillRect(0, h * 0.62, w, h * 0.12);
+        ctx.fillRect(w * 0.25, h * 0.3, 10, h * 0.65);
+        ctx.fillRect(w * 0.72, h * 0.3, 10, h * 0.65);
+      } else if (lvlId === 8) {
+        // Yellow Window Doubt
+        ctx.fillStyle = '#5e497a';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(242, 206, 82, 0.78)';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.15, h * 0.15);
+        ctx.lineTo(w * 0.85, h * 0.85);
+        ctx.lineTo(w * 0.15, h * 0.95);
+        ctx.closePath();
+        ctx.fill();
+      } else if (lvlId === 9) {
+        // Red Sunset & Blue Doorframe
+        ctx.fillStyle = '#b83228';
+        ctx.fillRect(0, 0, w * 0.72, h);
+        ctx.fillStyle = '#21488a';
+        ctx.fillRect(w * 0.72, 0, w * 0.28, h);
+      } else {
+        // Level 10: Mosaic of Philautia
+        const palette = ['#58a66e', '#d97a41', '#4678b8', '#7d5ba6', '#e6b84c'];
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 4; c++) {
+            ctx.fillStyle = palette[(r * 4 + c) % palette.length];
+            ctx.fillRect(c * (w / 4) + 4, r * (h / 3) + 4, w / 4 - 8, h / 3 - 8);
+          }
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawEpilogueScene() {
+      const c = document.getElementById('epilogueCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+
+      // Sunlit colorful museum gallery
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#fbf3e4');
+      bg.addColorStop(1, '#e4d4b7');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Gallery floor
+      ctx.fillStyle = '#b58d63';
+      ctx.fillRect(0, h * 0.74, w, h * 0.26);
+
+      // Museum glass display frames on the wall showing his original cardboard art
+      [1, 3, 5, 7, 10].forEach((lvlId, idx) => {
+        const fx = 65 + idx * 135;
+        const fy = 45;
+        ctx.fillStyle = '#2a241e';
+        ctx.fillRect(fx - 6, fy - 6, 104, 78);
+        const temp = document.createElement('canvas');
+        temp.width = 92; temp.height = 66;
+        drawCardboardArt(temp, lvlId, false);
+        ctx.drawImage(temp, fx, fy);
+      });
+
+      // Adult Julius holding a real camera in the center foreground
+      SpriteBank.drawCharacter(ctx, 'JULIUS', w * 0.5, h * 0.72, 'down', false, 0, 1.85);
+      // Camera in his hands
+      ctx.fillStyle = '#17181c';
+      ctx.fillRect(w * 0.5 - 14, h * 0.68, 28, 16);
+      ctx.fillStyle = '#5da4de';
+      ctx.beginPath(); ctx.arc(w * 0.5, h * 0.68 + 8, 6, 0, Math.PI * 2); ctx.fill();
+    }
+
+    /* =========================================================================
+       7. VIEWFINDER MINI-GAME, SCRAP REPAIR & QUIZ ENCOUNTER
+       ========================================================================= */
+    const Viewfinder = {
+      active: false,
+      lvl: null,
+      fx: 280,
+      fy: 90,
+      fw: 200,
+      fh: 150,
+      sliderVal: 20,
+      dragging: false,
+      dragOffX: 0,
+      dragOffY: 0,
+      animId: null,
+      bikeX: 80,
+
+      open(lvl) {
+        this.active = true;
+        this.lvl = lvl;
+        this.fx = 280;
+        this.fy = 95;
+        this.fw = 200;
+        this.fh = 150;
+        this.sliderVal = 15;
+        this.bikeX = 80;
+
+        document.getElementById('vfTitle').textContent = `Cardboard Viewfinder — ${lvl.artTitle}`;
+        document.getElementById('vfBadge').textContent = `Level ${lvl.id}`;
+        document.getElementById('vfInstruction').textContent = lvl.vfPrompt;
+
+        const sliderWrap = document.getElementById('vfSliderWrap');
+        const slider = document.getElementById('vfSlider');
+        if (lvl.sliderLabel) {
+          sliderWrap.style.display = 'flex';
+          document.getElementById('vfSliderLabel').textContent = `${lvl.sliderLabel}:`;
+          slider.value = this.sliderVal;
+        } else {
+          sliderWrap.style.display = 'none';
+        }
+
+        document.getElementById('viewfinderModal').classList.add('active');
+        this.loop();
+      },
+
+      close() {
+        this.active = false;
+        cancelAnimationFrame(this.animId);
+        document.getElementById('viewfinderModal').classList.remove('active');
+      },
+
+      checkAlignment() {
+        const cx = this.fx + this.fw / 2;
+        const cy = this.fy + this.fh / 2;
+        const m = this.lvl.vfMode;
+
+        if (m === 'thirds') {
+          // Alley cat is at (520, 145). Check if any of the 4 intersections is near (520, 145)
+          const ix1 = this.fx + this.fw / 3;
+          const ix2 = this.fx + (this.fw * 2) / 3;
+          const iy1 = this.fy + this.fh / 3;
+          const iy2 = this.fy + (this.fh * 2) / 3;
+          const pts = [[ix1, iy1], [ix2, iy1], [ix1, iy2], [ix2, iy2]];
+          const ok = pts.some(([px, py]) => Math.hypot(px - 520, py - 145) < 34);
+          return { ok, msg: ok ? '★ Alley Cat locked on a Rule of Thirds crosshair!' : 'Move the cardboard frame so a string intersection crosses the orange cat.' };
+        }
+        if (m === 'dof') {
+          const centered = Math.hypot(cx - 380, cy - 170) < 75;
+          const blurred = this.sliderVal >= 65;
+          const ok = centered && blurred;
+          return { ok, msg: ok ? '★ Background blurred & vendor sharp!' : (!centered ? 'Center the vendor in your frame first.' : 'Slide Aperture Blur above 65% to soften the background!') };
+        }
+        if (m === 'motion') {
+          const centered = Math.abs(cy - 210) < 60 && Math.abs(cx - this.bikeX) < 120;
+          const slowShutter = this.sliderVal >= 60;
+          const ok = centered && slowShutter;
+          return { ok, msg: ok ? '★ Dynamic motion streaks captured!' : 'Keep the bicycle inside the frame and raise Shutter Drag above 60%!' };
+        }
+        if (m === 'lowangle') {
+          const low = this.fy >= 120;
+          const tilted = this.sliderVal >= 65;
+          const ok = low && tilted;
+          return { ok, msg: ok ? '★ Heroic Low-Angle perspective locked!' : 'Lower the viewfinder toward the bottom and tilt Upward Tilt above 65%!' };
+        }
+        if (m === 'fov') {
+          const centered = Math.hypot(cx - 380, cy - 165) < 85;
+          const wide = this.sliderVal >= 70;
+          const ok = centered && wide;
+          return { ok, msg: ok ? '★ Wide-Angle cityscape framed!' : 'Center the skyline and widen Field of View above 70%!' };
+        }
+        if (m === 'framing') {
+          const ok = Math.hypot(cx - 380, cy - 165) < 42;
+          return { ok, msg: ok ? '★ Brick archway frames the streetlamp!' : 'Center the cardboard frame right over the brick archway and lamp.' };
+        }
+        if (m === 'lighting') {
+          const centered = Math.hypot(cx - 380, cy - 175) < 80;
+          const balanced = this.sliderVal >= 55 && this.sliderVal <= 90;
+          const ok = centered && balanced;
+          return { ok, msg: ok ? '★ Golden-hour rim light balanced!' : 'Frame the bridge and set Light Contrast between 55% and 90%!' };
+        }
+        return { ok: true, msg: 'Ready to snap!' };
+      },
+
+      loop() {
+        if (!this.active) return;
+        const c = document.getElementById('viewfinderCanvas');
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+        const m = this.lvl.vfMode;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Draw scene background based on level
+        if (m === 'thirds') {
+          ctx.fillStyle = '#5c5348';
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#7a5838';
+          ctx.fillRect(450, 175, 160, 130);
+          SpriteBank.drawProp(ctx, 'cat', 520, 145, 64, 64);
+        } else if (m === 'dof') {
+          ctx.fillStyle = '#47423c';
+          ctx.fillRect(0, 0, w, h);
+          ctx.save();
+          ctx.filter = `blur(${Math.round(this.sliderVal / 10)}px)`;
+          SpriteBank.drawProp(ctx, 'fruitStall', 190, 140, 140, 110);
+          SpriteBank.drawProp(ctx, 'fruitStall', 575, 140, 140, 110);
+          ctx.restore();
+          SpriteBank.drawCharacter(ctx, 'ADRIAN', 380, 185, 'down', false, 0, 1.35);
+        } else if (m === 'motion') {
+          ctx.fillStyle = '#4f4a43';
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#33302c';
+          ctx.fillRect(0, 170, w, 90);
+          this.bikeX += 3.2;
+          if (this.bikeX > w + 60) this.bikeX = -60;
+          const trails = Math.floor(this.sliderVal / 18);
+          for (let t = trails; t >= 1; t--) {
+            ctx.save();
+            ctx.globalAlpha = 0.16;
+            SpriteBank.drawProp(ctx, 'bicycle', this.bikeX - t * 18, 210, 96, 74);
+            ctx.restore();
+          }
+          SpriteBank.drawProp(ctx, 'bicycle', this.bikeX, 210, 96, 74);
+        } else if (m === 'lowangle') {
+          ctx.fillStyle = '#6c7c8c';
+          ctx.fillRect(0, 0, w, h);
+          const scale = 1 + (this.sliderVal / 100) * 0.45;
+          SpriteBank.drawProp(ctx, 'fruitStall', 380, 160, 180 * scale, 145 * scale);
+        } else if (m === 'fov') {
+          ctx.fillStyle = '#2d3b4e';
+          ctx.fillRect(0, 0, w, h);
+          const spread = 0.65 + (this.sliderVal / 100) * 0.55;
+          const bldgs = [130, 190, 110, 220, 150, 200, 125];
+          bldgs.forEach((bh, i) => {
+            ctx.fillStyle = i % 2 === 0 ? '#4d617a' : '#657c99';
+            const bx = w / 2 + (i - 3) * 95 * spread;
+            ctx.fillRect(bx - 36, h - bh, 72, bh);
+          });
+        } else if (m === 'framing') {
+          ctx.fillStyle = '#363b47';
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#e6b84c';
+          ctx.beginPath(); ctx.arc(380, 165, 22, 0, Math.PI * 2); ctx.fill();
+          // Brick archway border
+          ctx.fillStyle = '#7d3c2e';
+          ctx.fillRect(260, 70, 38, 200);
+          ctx.fillRect(462, 70, 38, 200);
+          ctx.fillRect(260, 70, 240, 36);
+        } else if (m === 'lighting') {
+          const warm = this.sliderVal / 100;
+          ctx.fillStyle = `rgb(${Math.round(90 + warm * 150)}, ${Math.round(70 + warm * 95)}, ${Math.round(65 + warm * 25)})`;
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#1f1914';
+          ctx.fillRect(140, 200, 480, 24);
+          ctx.fillRect(240, 110, 16, 170);
+          ctx.fillRect(500, 110, 16, 170);
+        }
+
+        // Darken outside the cardboard viewfinder
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.56)';
+        ctx.fillRect(0, 0, w, this.fy);
+        ctx.fillRect(0, this.fy + this.fh, w, h - (this.fy + this.fh));
+        ctx.fillRect(0, this.fy, this.fx, this.fh);
+        ctx.fillRect(this.fx + this.fw, this.fy, w - (this.fx + this.fw), this.fh);
+
+        // Cardboard viewfinder frame
+        ctx.strokeStyle = '#d6be96';
+        ctx.lineWidth = 12;
+        ctx.strokeRect(this.fx - 6, this.fy - 6, this.fw + 12, this.fh + 12);
+        ctx.strokeStyle = '#171513';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(this.fx - 12, this.fy - 12, this.fw + 24, this.fh + 24);
+
+        // String crosshairs (Rule of Thirds)
+        ctx.strokeStyle = 'rgba(255, 248, 232, 0.8)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(this.fx + this.fw / 3, this.fy);
+        ctx.lineTo(this.fx + this.fw / 3, this.fy + this.fh);
+        ctx.moveTo(this.fx + (this.fw * 2) / 3, this.fy);
+        ctx.lineTo(this.fx + (this.fw * 2) / 3, this.fy + this.fh);
+        ctx.moveTo(this.fx, this.fy + this.fh / 3);
+        ctx.lineTo(this.fx + this.fw, this.fy + this.fh / 3);
+        ctx.moveTo(this.fx, this.fy + (this.fh * 2) / 3);
+        ctx.lineTo(this.fx + this.fw, this.fy + (this.fh * 2) / 3);
+        ctx.stroke();
+
+        const status = this.checkAlignment();
+        const statusEl = document.getElementById('vfStatus');
+        statusEl.textContent = status.msg;
+        statusEl.style.color = status.ok ? '#1d6b38' : '#171513';
+
+        this.animId = requestAnimationFrame(() => this.loop());
+      }
+    };
+
+    const ScrapRepair = {
+      lvl: null,
+      selectedPiece: null,
+      placed: [false, false, false, false],
+
+      open(lvl) {
+        this.lvl = lvl;
+        this.selectedPiece = null;
+        this.placed = [false, false, false, false];
+        State.colorBleedStep = 0;
+
+        document.getElementById('scrapTitle').textContent = `Piece the Scraps Together — ${lvl.artTitle}`;
+        document.getElementById('scrapCount').textContent = '0 / 4';
+
+        // Prepare source artwork canvas
+        const fullArt = document.createElement('canvas');
+        fullArt.width = 320;
+        fullArt.height = 240;
+        drawCardboardArt(fullArt, lvl.id, false);
+
+        const board = document.getElementById('scrapBoard');
+        const tray = document.getElementById('scrapTray');
+        board.innerHTML = '';
+        tray.innerHTML = '';
+
+        for (let i = 0; i < 4; i++) {
+          const slot = document.createElement('div');
+          slot.className = 'scrap-slot';
+          slot.textContent = `Scrap #${i + 1}`;
+          slot.addEventListener('click', () => {
+            if (this.placed[i]) return;
+            if (this.selectedPiece === i) {
+              this.placed[i] = true;
+              slot.classList.add('filled');
+              slot.textContent = '';
+              const pc = this.makeQuadrantCanvas(fullArt, i, 180, 135);
+              pc.style.width = '100%';
+              pc.style.height = '100%';
+              slot.appendChild(pc);
+
+              const btn = tray.querySelector(`[data-piece="${i}"]`);
+              if (btn) btn.style.visibility = 'hidden';
+              this.selectedPiece = null;
+
+              const doneCount = this.placed.filter(Boolean).length;
+              document.getElementById('scrapCount').textContent = `${doneCount} / 4`;
+              AudioMgr.playPaperSnap(doneCount);
+
+              // Gradual color bleed-back as scraps are repaired!
+              State.colorBleedStep = doneCount;
+              applyUIColorStage();
+
+              if (doneCount === 4) {
+                setTimeout(() => {
+                  document.getElementById('scrapModal').classList.remove('active');
+                  QuizModal.open(lvl);
+                }, 650);
+              }
+            } else {
+              AudioMgr.playWrong();
+            }
+          });
+          board.appendChild(slot);
+        }
+
+        const order = [2, 0, 3, 1];
+        order.forEach(idx => {
+          const btn = document.createElement('button');
+          btn.className = 'scrap-piece-btn';
+          btn.dataset.piece = idx;
+          btn.appendChild(this.makeQuadrantCanvas(fullArt, idx, 100, 75));
+          btn.addEventListener('click', () => {
+            AudioMgr.playUiSelect();
+            tray.querySelectorAll('.scrap-piece-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            this.selectedPiece = idx;
+          });
+          tray.appendChild(btn);
+        });
+
+        document.getElementById('scrapModal').classList.add('active');
+      },
+
+      makeQuadrantCanvas(src, idx, outW, outH) {
+        const c = document.createElement('canvas');
+        c.width = outW;
+        c.height = outH;
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const sw = src.width / 2;
+        const sh = src.height / 2;
+        c.getContext('2d').drawImage(src, col * sw, row * sh, sw, sh, 0, 0, outW, outH);
+        return c;
+      }
+    };
+
+    const QuizModal = {
+      lvl: null,
+      qIndex: 0,
+
+      open(lvl) {
+        this.lvl = lvl;
+        this.qIndex = 0;
+        document.getElementById('quizTitle').textContent = `Level ${lvl.id}: ${lvl.technique}`;
+        document.getElementById('quizArtTitle').textContent = lvl.artTitle;
+        document.getElementById('quizArtNote').textContent = lvl.journalNote;
+        drawCardboardArt(document.getElementById('quizArtCanvas'), lvl.id, false);
+        document.getElementById('quizModal').classList.add('active');
+        this.renderQuestion();
+      },
+
+      renderQuestion() {
+        const qObj = this.lvl.questions[this.qIndex];
+        document.getElementById('quizProgress').textContent = `Question ${this.qIndex + 1} / ${this.lvl.questions.length}`;
+        document.getElementById('quizQuestion').textContent = qObj.q;
+        const fb = document.getElementById('quizFeedback');
+        fb.textContent = '';
+
+        const optsEl = document.getElementById('quizOptions');
+        optsEl.innerHTML = '';
+        qObj.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'quiz-opt-btn';
+          btn.textContent = `${String.fromCharCode(65 + idx)}) ${optText}`;
+          btn.addEventListener('click', () => {
+            if (idx === qObj.correct) {
+              btn.classList.add('correct');
+              optsEl.querySelectorAll('button').forEach(b => b.disabled = true);
+              AudioMgr.playCorrect();
+              fb.style.color = '#1d6b38';
+              fb.textContent = `✓ ${qObj.explain}`;
+              setTimeout(() => {
+                this.qIndex++;
+                if (this.qIndex < this.lvl.questions.length) {
+                  this.renderQuestion();
+                } else {
+                  document.getElementById('quizModal').classList.remove('active');
+                  completeLevel(this.lvl);
+                }
+              }, 1150);
+            } else {
+              btn.classList.add('wrong');
+              btn.disabled = true;
+              AudioMgr.playWrong();
+              fb.style.color = '#8a271c';
+              fb.textContent = 'Not quite—think about how Julius framed and built this piece, and try again!';
+            }
+          });
+          optsEl.appendChild(btn);
+        });
+      }
+    };
+
+    function triggerLevelEncounter(lvl) {
+      Dialogue.start(lvl.introDialogue, () => {
+        if (lvl.vfMode === 'scrap') {
+          AudioMgr.playTrack('angelsoda', { fadeIn: true });
+          ScrapRepair.open(lvl);
+        } else if (lvl.vfMode === 'none') {
+          QuizModal.open(lvl);
+        } else {
+          Viewfinder.open(lvl);
+        }
+      });
+    }
+
+    function completeLevel(lvl) {
+      State.completedLevels.add(lvl.id);
+      if (lvl.id >= State.highestUnlocked && lvl.id < 10) {
+        State.highestUnlocked = lvl.id + 1;
+      }
+
+      if (lvl.id === 10) {
+        State.gameCompleted = true;
+        State.inSelfDoubt = false;
+        State.roomLighting = 'restored';
+        State.colorBleedStep = 4;
+        applyUIColorStage();
+        unlockLevelSelectUI();
+        updateObjectiveHUD();
+        AudioMgr.playTrack('philautia', { fadeIn: true });
+        drawEpilogueScene();
+        document.getElementById('epilogueModal').classList.add('active');
+        return;
+      }
+
+      updateRoomStoryState();
+      updateObjectiveHUD();
+
+      if (lvl.id === 7) {
+        Dialogue.start([
+          { speaker: 'JULIUS', expr: 1, text: 'I finished all seven techniques... Let me go back to my room (Room 2) and hang them on the wall.' }
+        ]);
+      } else {
+        Dialogue.start([
+          { speaker: 'JULIUS', expr: 3, text: `"${lvl.artTitle}" is saved to my wall! Let's keep going!` }
+        ]);
+      }
+    }
+
+    function openInspectModal(lvl) {
+      AudioMgr.playUiSelect();
+      document.getElementById('inspectTitle').textContent = `#${lvl.id} — ${lvl.artTitle}`;
+      document.getElementById('inspectTechnique').textContent = `Technique: ${lvl.technique}`;
+      document.getElementById('inspectNote').textContent = lvl.journalNote;
+      drawCardboardArt(document.getElementById('inspectCanvas'), lvl.id, false);
+      document.getElementById('artInspectModal').classList.add('active');
+    }
+
+    /* =========================================================================
+       8. UI COLOR PROGRESSION, LEVEL 9 EASTER EGG & MENU RENDERING
+       ========================================================================= */
+    function applyUIColorStage() {
+      const screens = ['menuScreen', 'levelScreen', 'artsScreen'];
+      let cls = 'ui-bw';
+      if (State.gameCompleted || State.easterEggSolved || State.colorBleedStep >= 3) {
+        cls = 'ui-color';
+      } else if (State.colorBleedStep === 2) {
+        cls = 'ui-partial-2';
+      } else if (State.colorBleedStep === 1) {
+        cls = 'ui-partial-1';
+      }
+
+      screens.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('ui-bw', 'ui-partial-1', 'ui-partial-2', 'ui-color');
+        el.classList.add(cls);
+      });
+
+      const wash = document.getElementById('menuColorWash');
+      if (wash) {
+        wash.style.opacity = (State.gameCompleted || State.easterEggSolved) ? '1' : '0';
+      }
+    }
+
+    function unlockLevelSelectUI() {
+      const btn = document.getElementById('btnLevel');
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Level';
+      }
+    }
+
+    function setupLevel9MenuEasterEgg() {
+      const titleEl = document.getElementById('mainTitleText');
+      const tornArea = document.getElementById('tornTitleArea');
+      const slotsRow = document.getElementById('tornSlotsRow');
+      const tray = document.getElementById('tornPiecesTray');
+
+      if (State.highestUnlocked === 9 && !State.easterEggSolved && !State.gameCompleted) {
+        titleEl.style.display = 'none';
+        tornArea.style.display = 'flex';
+        slotsRow.innerHTML = '';
+        tray.innerHTML = '';
+        State.selectedTornLetter = null;
+
+        const word = 'PHILAUTIA'.split('');
+        const filled = new Array(word.length).fill(false);
+
+        word.forEach((ch, idx) => {
+          const slot = document.createElement('div');
+          slot.className = 'torn-slot';
+          slot.textContent = '?';
+          slot.addEventListener('click', () => {
+            if (filled[idx] || State.selectedTornLetter === null) return;
+            const chosenBtn = tray.querySelector(`[data-lidx="${State.selectedTornLetter}"]`);
+            if (chosenBtn && chosenBtn.dataset.char === ch) {
+              filled[idx] = true;
+              slot.classList.add('filled');
+              slot.textContent = ch;
+              chosenBtn.style.visibility = 'hidden';
+              State.selectedTornLetter = null;
+              AudioMgr.playPaperSnap(idx + 1);
+
+              if (filled.every(Boolean)) {
+                State.easterEggSolved = true;
+                applyUIColorStage();
+                document.getElementById('tornHint').textContent = '★ PHILAUTIA restored — Self-love blooms across the canvas ★';
+                AudioMgr.playTrack('philautia', {
+                  fadeIn: true,
+                  loop: false,
+                  forceRestart: true,
+                  onEnded: () => {
+                    AudioMgr.playTrack('temporary');
+                  }
+                });
+              }
+            } else {
+              AudioMgr.playWrong();
+            }
+          });
+          slotsRow.appendChild(slot);
+        });
+
+        const indices = [3, 0, 7, 1, 8, 4, 2, 6, 5];
+        indices.forEach(origIdx => {
+          const btn = document.createElement('button');
+          btn.className = 'torn-letter';
+          btn.dataset.lidx = origIdx;
+          btn.dataset.char = word[origIdx];
+          btn.textContent = word[origIdx];
+          btn.style.transform = `rotate(${(origIdx % 2 === 0 ? 1 : -1) * (4 + (origIdx % 5))}deg)`;
+          btn.addEventListener('click', () => {
+            AudioMgr.playUiSelect();
+            tray.querySelectorAll('.torn-letter').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            State.selectedTornLetter = origIdx;
+          });
+          tray.appendChild(btn);
+        });
+      } else {
+        titleEl.style.display = 'block';
+        tornArea.style.display = 'none';
+      }
+    }
+
+    function renderMenuArtworks() {
+      const leftCol = document.getElementById('menuArtLeft');
+      const rightCol = document.getElementById('menuArtRight');
+      leftCol.innerHTML = '';
+      rightCol.innerHTML = '';
+
+      LEVELS.forEach((lvl, idx) => {
+        const unlocked = State.completedLevels.has(lvl.id) || State.gameCompleted || State.demoUnlocked;
+        if (!unlocked) return;
+
+        const card = document.createElement('div');
+        card.className = 'menu-mini-art';
+        card.style.transform = `rotate(${(idx % 2 === 0 ? -3 : 3)}deg)`;
+        const c = document.createElement('canvas');
+        c.width = 160;
+        c.height = 108;
+        drawCardboardArt(c, lvl.id, false);
+        card.appendChild(c);
+        card.title = lvl.artTitle;
+        card.addEventListener('click', () => openInspectModal(lvl));
+
+        if (idx < 5) leftCol.appendChild(card);
+        else rightCol.appendChild(card);
+      });
+    }
+
+    function renderLevelScreen() {
+      const grid = document.getElementById('levelGrid');
+      grid.innerHTML = '';
+      const spotPositions = {
+        1: [245, 365], 2: [540, 355], 3: [745, 565], 4: [330, 695],
+        5: [300, 380], 6: [620, 365], 7: [685, 685],
+        8: [465, 530], 9: [695, 495], 10: [465, 415]
+      };
+      LEVELS.forEach(lvl => {
+        const accessible = State.gameCompleted || State.demoUnlocked || lvl.id <= State.highestUnlocked;
+        const done = State.completedLevels.has(lvl.id);
+        const btn = document.createElement('button');
+        btn.className = 'level-card';
+        btn.disabled = !accessible;
+        btn.innerHTML = `
+          <div style="font-size:0.84rem; opacity:0.75;">LEVEL ${lvl.id} ${done ? '★' : ''}</div>
+          <div style="font-size:1.05rem; font-weight:700; margin:3px 0;">${accessible ? lvl.name : '∿∿∿ (Unexplored) ∿∿∿'}</div>
+          <div style="font-size:0.84rem;">${accessible ? lvl.technique : 'Complete earlier levels to unlock'}</div>
+        `;
+        btn.addEventListener('click', () => {
+          AudioMgr.playUiSelect();
+          State.highestUnlocked = Math.max(State.highestUnlocked, lvl.id);
+          const [sx, sy] = spotPositions[lvl.id] || [475, 450];
+          switchScreen('play');
+          setRoom(lvl.room, sx, sy, 'up');
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderArtsScreen() {
+      const grid = document.getElementById('artsGrid');
+      grid.innerHTML = '';
+      LEVELS.forEach(lvl => {
+        const done = State.completedLevels.has(lvl.id) || State.gameCompleted || State.demoUnlocked;
+        const card = document.createElement('div');
+        card.className = 'art-card';
+        const c = document.createElement('canvas');
+        c.width = 260;
+        c.height = 170;
+        drawCardboardArt(c, lvl.id, !done);
+        card.appendChild(c);
+
+        const info = document.createElement('div');
+        info.innerHTML = `
+          <div style="font-weight:700; font-size:1.08rem;">#${lvl.id} ${done ? lvl.artTitle : 'Unfinished Scrap'}</div>
+          <div style="font-size:0.88rem; color:#4a3f35;">${done ? lvl.technique : 'Explore the streets & capture this moment'}</div>
+        `;
+        card.appendChild(info);
+
+        card.addEventListener('click', () => {
+          if (done) openInspectModal(lvl);
+          else AudioMgr.playWrong();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function switchScreen(name) {
+      State.screen = name;
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const backBtn = document.getElementById('backToMenuBtn');
+      const touchEl = document.getElementById('touchControls');
+
+      if (name === 'menu') {
+        document.getElementById('menuScreen').classList.add('active');
+        backBtn.style.display = 'none';
+        touchEl.classList.remove('visible');
+        renderMenuArtworks();
+        setupLevel9MenuEasterEgg();
+        applyUIColorStage();
+        updateObjectiveHUD();
+        if (State.gameCompleted) {
+          AudioMgr.playTrack('philautia');
+        } else if (!(State.highestUnlocked === 9 && State.easterEggSolved)) {
+          AudioMgr.playTrack('temporary');
+        }
+      } else if (name === 'level') {
+        document.getElementById('levelScreen').classList.add('active');
+        backBtn.style.display = 'inline-flex';
+        touchEl.classList.remove('visible');
+        renderLevelScreen();
+        updateObjectiveHUD();
+      } else if (name === 'arts') {
+        document.getElementById('artsScreen').classList.add('active');
+        backBtn.style.display = 'inline-flex';
+        touchEl.classList.remove('visible');
+        renderArtsScreen();
+        updateObjectiveHUD();
+        AudioMgr.playTrack('steps');
+      } else if (name === 'play') {
+        document.getElementById('playScreen').classList.add('active');
+        backBtn.style.display = 'inline-flex';
+        touchEl.classList.add('visible');
+        updateRoomStoryState();
+        updateObjectiveHUD();
+        const info = ROOM_INFO[State.currentRoom];
+        if (info && info.bgm) AudioMgr.playTrack(info.bgm);
+      }
+    }
+
+    /* =========================================================================
+       9. 2D PIXEL-ART OVERWORLD RENDERER & UPDATE LOOP (950 x 829)
+       ========================================================================= */
+    function drawRoomBackground(ctx, room) {
+      if (room === 1) {
+        // Room 1: Street Corner (Starting Area) with side storefronts & streetlamps
+        ctx.fillStyle = '#665e54';
+        ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+        ctx.strokeStyle = 'rgba(0,0,0,0.16)';
+        ctx.lineWidth = 2;
+        for (let x = 48; x < WORLD_W - 48; x += 56) {
+          for (let y = 104; y < WORLD_H - 48; y += 44) {
+            ctx.strokeRect(x + ((y / 44) % 2) * 18, y, 50, 38);
+          }
+        }
+        // North brick building wall
+        ctx.fillStyle = '#7c4335';
+        ctx.fillRect(0, 0, WORLD_W, 114);
+        ctx.fillStyle = '#171513';
+        ctx.fillRect(0, 112, WORLD_W, 5);
+
+        // Left Side Building: Corner Bakery & Print Shop
+        ctx.fillStyle = '#5e382e';
+        ctx.fillRect(48, 120, 96, 360);
+        ctx.strokeStyle = '#171513';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(48, 120, 96, 360);
+        // Shop display windows
+        ctx.fillStyle = '#d9b56c';
+        ctx.fillRect(64, 155, 62, 54);
+        ctx.fillRect(64, 245, 62, 54);
+        ctx.strokeRect(64, 155, 62, 54);
+        ctx.strokeRect(64, 245, 62, 54);
+        // Striped shop awning edge
+        ctx.fillStyle = '#2d6e56';
+        ctx.fillRect(142, 145, 16, 175);
+
+        // Right Side Building: Brick Apartment & Crates
+        ctx.fillStyle = '#4c4654';
+        ctx.fillRect(WORLD_W - 144, 120, 96, 390);
+        ctx.strokeRect(WORLD_W - 144, 120, 96, 390);
+        ctx.fillStyle = '#7892b5';
+        ctx.fillRect(WORLD_W - 126, 160, 58, 48);
+        ctx.fillRect(WORLD_W - 126, 240, 58, 48);
+        ctx.fillRect(WORLD_W - 126, 320, 58, 48);
+        ctx.strokeRect(WORLD_W - 126, 160, 58, 48);
+        ctx.strokeRect(WORLD_W - 126, 240, 58, 48);
+        ctx.strokeRect(WORLD_W - 126, 320, 58, 48);
+
+        // Streetlamps on both sidewalks
+        [172, WORLD_W - 172].forEach(lx => {
+          ctx.fillStyle = '#1f2226';
+          ctx.fillRect(lx - 4, 155, 8, 65);
+          ctx.fillStyle = '#ffd966';
+          ctx.beginPath(); ctx.arc(lx, 150, 11, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (room === 2) {
+        // Room 2: Julius's Room (Main Hall & Gallery Hub)
+        ctx.fillStyle = '#4e3b6b';
+        ctx.fillRect(0, 0, WORLD_W, 165);
+        ctx.fillStyle = '#8c6643';
+        ctx.fillRect(0, 165, WORLD_W, WORLD_H - 165);
+        ctx.strokeStyle = 'rgba(23, 18, 14, 0.25)';
+        ctx.lineWidth = 2;
+        for (let y = 165; y < WORLD_H; y += 34) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WORLD_W, y); ctx.stroke();
+        }
+        // Center woven bedroom rug
+        ctx.fillStyle = '#6b4958';
+        ctx.fillRect(325, 360, 300, 210);
+        ctx.strokeStyle = '#d6c3a5';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(333, 368, 284, 194);
+
+        // Left bedroom window
+        ctx.fillStyle = '#2d476e';
+        ctx.fillRect(84, 34, 48, 86);
+        ctx.strokeStyle = '#171513';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(84, 34, 48, 86);
+
+        // Bed in bottom-left
+        ctx.fillStyle = '#5c477d';
+        ctx.fillRect(74, 625, 146, 98);
+        ctx.fillStyle = '#e8dfd1';
+        ctx.fillRect(82, 634, 44, 36);
+        ctx.strokeRect(74, 625, 146, 98);
+
+        // Desk & cardboard stack in bottom-right
+        ctx.fillStyle = '#634328';
+        ctx.fillRect(726, 635, 150, 88);
+        ctx.strokeRect(726, 635, 150, 88);
+        ctx.fillStyle = '#d6c3a5';
+        ctx.fillRect(748, 650, 44, 32);
+        ctx.strokeRect(748, 650, 44, 32);
+      } else if (room === 3) {
+        // Room 3: Lower Market & Alleyway with side market buildings & crates
+        ctx.fillStyle = '#595249';
+        ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+        ctx.fillStyle = '#3d3934';
+        ctx.fillRect(48, 365, WORLD_W - 96, 142);
+        ctx.fillStyle = '#734436';
+        ctx.fillRect(0, 0, WORLD_W, 95);
+
+        // Left & Right Market Brick Shopfronts
+        ctx.fillStyle = '#573b32';
+        ctx.fillRect(48, 95, 84, 245);
+        ctx.fillRect(48, 525, 84, 245);
+        ctx.fillRect(WORLD_W - 132, 95, 84, 245);
+        ctx.fillRect(WORLD_W - 132, 525, 84, 245);
+        ctx.strokeStyle = '#171513';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(48, 95, 84, 245);
+        ctx.strokeRect(48, 525, 84, 245);
+        ctx.strokeRect(WORLD_W - 132, 95, 84, 245);
+        ctx.strokeRect(WORLD_W - 132, 525, 84, 245);
+
+        // Wooden market crates
+        ctx.fillStyle = '#8f6239';
+        [
+          [165, 225], [335, 195], [645, 210], [765, 625]
+        ].forEach(([cx, cy]) => {
+          ctx.fillRect(cx, cy, 42, 42);
+          ctx.strokeRect(cx, cy, 42, 42);
+        });
+      } else if (room === 4) {
+        // Room 4: Rooftop & Bridge Overlook with side rooftop structures & parapet
+        const sky = ctx.createLinearGradient(0, 0, 0, 185);
+        sky.addColorStop(0, '#364d73');
+        sky.addColorStop(0.55, '#d97a41');
+        sky.addColorStop(1, '#f0b84d');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, WORLD_W, 185);
+
+        ctx.fillStyle = '#252c3b';
+        [85, 165, 255, 355, 465, 575, 690, 800, 875].forEach((bx, idx) => {
+          const bh = 55 + (idx % 3) * 28;
+          ctx.fillRect(bx - 36, 185 - bh, 72, bh);
+        });
+
+        ctx.fillStyle = '#854638';
+        ctx.fillRect(0, 185, WORLD_W, WORLD_H - 185);
+        ctx.strokeStyle = 'rgba(20, 15, 12, 0.25)';
+        ctx.lineWidth = 2;
+        for (let y = 185; y < WORLD_H; y += 28) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WORLD_W, y); ctx.stroke();
+        }
+
+        // Side rooftop brick parapets & rooftop water-tank / stairwell sheds
+        ctx.fillStyle = '#5c342b';
+        ctx.strokeStyle = '#171513';
+        ctx.lineWidth = 3;
+        ctx.fillRect(48, 185, 92, 165);
+        ctx.strokeRect(48, 185, 92, 165);
+        ctx.fillRect(WORLD_W - 140, 185, 92, 165);
+        ctx.strokeRect(WORLD_W - 140, 185, 92, 165);
+        ctx.fillRect(WORLD_W - 140, 520, 92, 245);
+        ctx.strokeRect(WORLD_W - 140, 520, 92, 245);
+      }
+
+      // Outer room border walls
+      ctx.strokeStyle = '#141312';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(48, 72, WORLD_W - 96, WORLD_H - 116);
+    }
+
+    function applyRoomLightingOverlay(ctx) {
+      if (State.currentRoom !== 2) return;
+
+      if (State.roomLighting === 'yellow') {
+        const grad = ctx.createLinearGradient(96, 72, 620, 680);
+        grad.addColorStop(0, 'rgba(245, 208, 76, 0.55)');
+        grad.addColorStop(1, 'rgba(245, 208, 76, 0.12)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(48, 72, WORLD_W - 96, WORLD_H - 116);
+      } else if (State.roomLighting === 'red') {
+        // Red sunset flooding the room, STOPPING right at Carther's East doorframe (x = 795)
+        ctx.fillStyle = 'rgba(214, 52, 40, 0.48)';
+        ctx.fillRect(48, 72, 747, WORLD_H - 116);
+        // Cool blue shadow protecting Carther in the doorframe
+        ctx.fillStyle = 'rgba(38, 86, 178, 0.42)';
+        ctx.fillRect(795, 335, 107, 200);
+      } else if (State.roomLighting === 'moonlight') {
+        const moon = ctx.createLinearGradient(0, 0, WORLD_W, WORLD_H);
+        moon.addColorStop(0, 'rgba(54, 88, 168, 0.42)');
+        moon.addColorStop(1, 'rgba(116, 74, 168, 0.42)');
+        ctx.fillStyle = moon;
+        ctx.fillRect(48, 72, WORLD_W - 96, WORLD_H - 116);
+      }
+    }
+
+    function updateAndRenderWorld(dt) {
+      if (State.screen !== 'play') return;
+
+      const modalOpen = document.querySelector('.modal-backdrop.active');
+      let vx = 0, vy = 0;
+
+      if (!Dialogue.active && !modalOpen) {
+        if (Keys['ArrowUp'] || Keys['KeyW'] || TouchDir.up) vy -= 1;
+        if (Keys['ArrowDown'] || Keys['KeyS'] || TouchDir.down) vy += 1;
+        if (Keys['ArrowLeft'] || Keys['KeyA'] || TouchDir.left) vx -= 1;
+        if (Keys['ArrowRight'] || Keys['KeyD'] || TouchDir.right) vx += 1;
+      }
+
+      if (vx !== 0 || vy !== 0) {
+        const len = Math.hypot(vx, vy);
+        vx /= len;
+        vy /= len;
+        Player.moving = true;
+        Player.animTick += dt * 7.5;
+
+        if (Math.abs(vx) > Math.abs(vy)) {
+          Player.dir = vx < 0 ? 'left' : 'right';
+        } else {
+          Player.dir = vy < 0 ? 'up' : 'down';
+        }
+
+        Player.x = Math.max(76, Math.min(WORLD_W - 76, Player.x + vx * Player.speed * dt));
+        Player.y = Math.max(126, Math.min(WORLD_H - 64, Player.y + vy * Player.speed * dt));
+
+        const stepCycle = Math.floor(Player.animTick / 2);
+        if (stepCycle !== State.lastStepCycle) {
+          State.lastStepCycle = stepCycle;
+          AudioMgr.playFootstep(State.currentRoom);
+        }
+      } else {
+        Player.moving = false;
+        Player.animTick = 0;
+        State.lastStepCycle = -1;
+      }
+
+      const canvas = document.getElementById('gameCanvas');
+      if (canvas.width !== WORLD_W || canvas.height !== WORLD_H) {
+        canvas.width = WORLD_W;
+        canvas.height = WORLD_H;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, WORLD_W, WORLD_H);
+
+      const selectiveBW = State.inSelfDoubt && State.colorBleedStep < 3;
+
+      ctx.save();
+      if (selectiveBW) {
+        ctx.filter = State.colorBleedStep === 0 ? 'grayscale(100%) contrast(1.12)' : 'grayscale(55%)';
+      }
+
+      drawRoomBackground(ctx, State.currentRoom);
+
+      const entities = getRoomEntities(State.currentRoom);
+      let nearest = null;
+      let nearestDist = 92;
+
+      entities.forEach(ent => {
+        const d = Math.hypot(Player.x - ent.x, Player.y - ent.y);
+        if (d < nearestDist) {
+          nearestDist = d;
+          nearest = ent;
+        }
+
+        if (ent.type === 'door') {
+          ctx.fillStyle = '#29221c';
+          ctx.fillRect(ent.x - ent.w / 2, ent.y - ent.h / 2, ent.w, ent.h);
+          ctx.strokeStyle = '#e6b84c';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(ent.x - ent.w / 2, ent.y - ent.h / 2, ent.w, ent.h);
+          ctx.fillStyle = '#f3ede2';
+          ctx.font = 'bold 16px "VT323", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(ent.label, ent.x, ent.y + 5);
+        } else if (ent.type === 'frame') {
+          const done = State.completedLevels.has(ent.lvlId) || State.demoUnlocked;
+          ctx.fillStyle = '#261e17';
+          ctx.fillRect(ent.x - ent.w / 2, ent.y - ent.h / 2, ent.w, ent.h);
+          const mini = document.createElement('canvas');
+          mini.width = ent.w - 8;
+          mini.height = ent.h - 8;
+          drawCardboardArt(mini, ent.lvlId, !done);
+          ctx.drawImage(mini, ent.x - (ent.w - 8) / 2, ent.y - (ent.h - 8) / 2);
+        } else if (ent.type === 'prop') {
+          SpriteBank.drawProp(ctx, ent.propKey, ent.x, ent.y, ent.w, ent.h);
+        } else if (ent.type === 'spot') {
+          const pulse = 1 + Math.sin(performance.now() / 220) * 0.14;
+          ctx.save();
+          ctx.translate(ent.x, ent.y);
+          ctx.scale(pulse, pulse);
+          ctx.fillStyle = ent.isDone ? 'rgba(88, 166, 110, 0.35)' : 'rgba(230, 184, 76, 0.35)';
+          ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = ent.isDone ? '#58a66e' : '#ffd24c';
+          ctx.font = 'bold 30px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('★', 0, 10);
+          ctx.restore();
+        }
+      });
+
+      applyRoomLightingOverlay(ctx);
+      ctx.restore();
+
+      // Draw NPCs and Julius in FULL COLOR on top so selective-color makes them pop
+      entities.filter(e => e.type === 'npc').forEach(npc => {
+        SpriteBank.drawCharacter(ctx, npc.char, npc.x, npc.y, npc.dir, false, 0, 1.45);
+      });
+
+      SpriteBank.drawCharacter(ctx, 'JULIUS', Player.x, Player.y, Player.dir, Player.moving, Player.animTick, 1.45);
+
+      // Interaction prompt bubble above nearest entity
+      if (nearest && !Dialogue.active && !modalOpen) {
+        ctx.fillStyle = 'rgba(15, 14, 13, 0.92)';
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.fillRect(nearest.x - 54, nearest.y - 68, 108, 25);
+        ctx.strokeRect(nearest.x - 54, nearest.y - 68, 108, 25);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 16px "VT323", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('[E / SPACE]', nearest.x, nearest.y - 50);
+      }
+
+      window._nearestEntity = nearest;
+    }
+
+    function interactNearest() {
+      if (Dialogue.active) {
+        Dialogue.advance();
+        return;
+      }
+      if (document.querySelector('.modal-backdrop.active')) return;
+      if (window._nearestEntity && window._nearestEntity.onInteract) {
+        window._nearestEntity.onInteract();
+      }
+    }
+
+    /* =========================================================================
+       10. EVENT LISTENERS & INITIALIZATION
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      SpriteBank.init();
+
+      // Top Controls
+      document.getElementById('trackSelector').addEventListener('change', (e) => {
+        AudioMgr.playTrack(e.target.value, { forceRestart: true });
+      });
+      document.getElementById('muteBtn').addEventListener('click', () => AudioMgr.toggleBgmMute());
+      document.getElementById('sfxBtn').addEventListener('click', () => AudioMgr.toggleSfxMute());
+      document.getElementById('backToMenuBtn').addEventListener('click', () => {
+        AudioMgr.playUiSelect();
+        switchScreen('menu');
+      });
+
+      // Main Menu Buttons
+      document.getElementById('btnPlay').addEventListener('click', () => {
+        AudioMgr.playUiSelect();
+        switchScreen('play');
+        if (!State.metAdrian) {
+          setRoom(1, 475, 635, 'up');
+        } else {
+          const nextLvl = LEVELS.find(l => l.id === State.highestUnlocked) || LEVELS[9];
+          setRoom(nextLvl.room, 475, 450, 'up');
+        }
+      });
+
+      document.getElementById('btnLevel').addEventListener('click', () => {
+        AudioMgr.playUiSelect();
+        switchScreen('level');
+      });
+
+      document.getElementById('btnArts').addEventListener('click', () => {
+        AudioMgr.playUiSelect();
+        switchScreen('arts');
+      });
+
+      document.getElementById('levelBackBtn').addEventListener('click', () => {
+        AudioMgr.playUiSelect();
+        switchScreen('menu');
+      });
+
+      document.getElementById('artsBackBtn').addEventListener('click', () => {
+        AudioMgr.playUiSelect();
+        switchScreen('menu');
+      });
+
+      // Demo Unlock All button
+      document.getElementById('demoUnlockBtn').addEventListener('click', () => {
+        AudioMgr.playCorrect();
+        State.demoUnlocked = true;
+        State.metAdrian = true;
+        State.highestUnlocked = 10;
+        LEVELS.forEach(l => State.completedLevels.add(l.id));
+        unlockLevelSelectUI();
+        renderMenuArtworks();
+        applyUIColorStage();
+      });
+
+      // Dialogue box click
+      document.getElementById('dialogueBox').addEventListener('click', () => Dialogue.advance());
+
+      // Viewfinder drag & slider controls
+      const vfCanvas = document.getElementById('viewfinderCanvas');
+      const getCanvasPos = (evt) => {
+        const rect = vfCanvas.getBoundingClientRect();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return {
+          x: ((clientX - rect.left) / rect.width) * vfCanvas.width,
+          y: ((clientY - rect.top) / rect.height) * vfCanvas.height
+        };
+      };
+
+      const startDrag = (evt) => {
+        const p = getCanvasPos(evt);
+        if (p.x >= Viewfinder.fx && p.x <= Viewfinder.fx + Viewfinder.fw &&
+            p.y >= Viewfinder.fy && p.y <= Viewfinder.fy + Viewfinder.fh) {
+          Viewfinder.dragging = true;
+          Viewfinder.dragOffX = p.x - Viewfinder.fx;
+          Viewfinder.dragOffY = p.y - Viewfinder.fy;
+        }
+      };
+
+      const moveDrag = (evt) => {
+        if (!Viewfinder.dragging) return;
+        evt.preventDefault();
+        const p = getCanvasPos(evt);
+        Viewfinder.fx = Math.max(16, Math.min(vfCanvas.width - Viewfinder.fw - 16, p.x - Viewfinder.dragOffX));
+        Viewfinder.fy = Math.max(16, Math.min(vfCanvas.height - Viewfinder.fh - 16, p.y - Viewfinder.dragOffY));
+      };
+
+      const endDrag = () => { Viewfinder.dragging = false; };
+
+      vfCanvas.addEventListener('mousedown', startDrag);
+      window.addEventListener('mousemove', moveDrag);
+      window.addEventListener('mouseup', endDrag);
+      vfCanvas.addEventListener('touchstart', startDrag, { passive: false });
+      window.addEventListener('touchmove', moveDrag, { passive: false });
+      window.addEventListener('touchend', endDrag);
+
+      document.getElementById('vfSlider').addEventListener('input', (e) => {
+        Viewfinder.sliderVal = Number(e.target.value);
+        AudioMgr.playSliderTick();
+      });
+
+      document.getElementById('vfSnapBtn').addEventListener('click', () => {
+        const res = Viewfinder.checkAlignment();
+        if (!res.ok) {
+          AudioMgr.playWrong();
+          return;
+        }
+        AudioMgr.playShutter();
+        const flash = document.getElementById('flashOverlay');
+        flash.style.opacity = '0.92';
+        setTimeout(() => { flash.style.opacity = '0'; }, 220);
+
+        const lvl = Viewfinder.lvl;
+        Viewfinder.close();
+        QuizModal.open(lvl);
+      });
+
+      // Art Inspection & Epilogue buttons
+      document.getElementById('inspectCloseBtn').addEventListener('click', () => {
+        AudioMgr.playUiSelect();
+        document.getElementById('artInspectModal').classList.remove('active');
+      });
+
+      document.getElementById('epilogueFinishBtn').addEventListener('click', () => {
+        AudioMgr.playUiSelect();
+        document.getElementById('epilogueModal').classList.remove('active');
+        switchScreen('menu');
+      });
+
+      // Keyboard controls
+      window.addEventListener('keydown', (e) => {
+        Keys[e.code] = true;
+        if (Viewfinder.active) {
+          const step = 14;
+          if (e.code === 'ArrowLeft' || e.code === 'KeyA') Viewfinder.fx = Math.max(16, Viewfinder.fx - step);
+          if (e.code === 'ArrowRight' || e.code === 'KeyD') Viewfinder.fx = Math.min(760 - Viewfinder.fw - 16, Viewfinder.fx + step);
+          if (e.code === 'ArrowUp' || e.code === 'KeyW') Viewfinder.fy = Math.max(16, Viewfinder.fy - step);
+          if (e.code === 'ArrowDown' || e.code === 'KeyS') Viewfinder.fy = Math.min(340 - Viewfinder.fh - 16, Viewfinder.fy + step);
+          return;
+        }
+
+        if (e.code === 'KeyE' || e.code === 'KeyZ' || e.code === 'Space' || e.code === 'Enter') {
+          if (State.screen === 'play') {
+            e.preventDefault();
+            interactNearest();
+          }
+        } else if (e.code === 'Escape') {
+          if (State.screen !== 'menu' && !document.querySelector('.modal-backdrop.active')) {
+            switchScreen('menu');
+          }
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        Keys[e.code] = false;
+      });
+
+      // Mobile D-Pad touch listeners
+      document.querySelectorAll('.touch-btn[data-dir]').forEach(btn => {
+        const dir = btn.dataset.dir;
+        const setDir = (val) => (e) => { e.preventDefault(); TouchDir[dir] = val; };
+        btn.addEventListener('touchstart', setDir(true), { passive: false });
+        btn.addEventListener('touchend', setDir(false), { passive: false });
+        btn.addEventListener('mousedown', setDir(true));
+        btn.addEventListener('mouseup', setDir(false));
+        btn.addEventListener('mouseleave', setDir(false));
+      });
+      document.getElementById('touchInteractBtn').addEventListener('click', interactNearest);
+
+      // Start initial menu & main loop
+      switchScreen('menu');
+      let lastTime = performance.now();
+      function frame(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        updateAndRenderWorld(dt);
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  </script>
+</body>
+</html>
